@@ -1,0 +1,11 @@
+{
+  "id": "ux",
+  "title": "用户体验",
+  "status": "thin",
+  "skill": "ux-design",
+  "domains": [
+    "component"
+  ],
+  "summary": "交互语义与流程：表单、对话框、导航、列表、错误处理、撤销与状态。",
+  "order": 6
+}

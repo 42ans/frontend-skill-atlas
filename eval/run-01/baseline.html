@@ -1,0 +1,3224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山头咖啡｜每周一包，刚下烘的当季豆</title>
+<style>
+  :root {
+    --paper: #F2EBDD;
+    --paper-deep: #E7DCC9;
+    --card: #FAF4E8;
+    --ink: #201C16;
+    --ink-soft: #4C4438;
+    --muted: #756A5A;
+    --rust: #B95229;
+    --rust-dark: #9B401D;
+    --sage: #687052;
+    --cream: #F7EFDF;
+    --line: rgba(32, 28, 22, 0.15);
+    --line-strong: rgba(32, 28, 22, 0.32);
+    --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "SimSun", serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image: radial-gradient(rgba(32, 28, 22, 0.16) 0.55px, transparent 0.7px);
+    background-size: 4px 4px;
+    mix-blend-mode: multiply;
+  }
+
+  ::selection {
+    background: var(--rust);
+    color: var(--cream);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  .container {
+    width: min(1260px, calc(100% - 88px));
+    margin-inline: auto;
+  }
+
+  .topbar {
+    background: var(--ink);
+    color: #D8CCB9;
+    border-bottom: 1px solid rgba(247, 239, 223, 0.12);
+  }
+
+  .topbar .container {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+  }
+
+  .topbar-mid {
+    color: #B0A28E;
+  }
+
+  .topbar-mid b {
+    color: var(--cream);
+    font-weight: 500;
+    margin-left: 8px;
+  }
+
+  .topbar-right {
+    color: #C5B7A3;
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 20;
+  }
+
+  .site-header .container {
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    position: relative;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rust);
+  }
+
+  .brand-type {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-type strong {
+    font-family: var(--serif);
+    font-size: 21px;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+
+  .brand-type small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 7.5px;
+    letter-spacing: 0.19em;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    margin-left: auto;
+    margin-right: 12px;
+  }
+
+  .main-nav a {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    position: relative;
+    padding: 6px 0;
+  }
+
+  .main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--rust);
+    transition: right 0.25s ease;
+  }
+
+  .main-nav a:hover {
+    color: var(--rust);
+  }
+
+  .main-nav a:hover::after {
+    right: 0;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 12px 17px;
+    font-size: 12.5px;
+    border: 1px solid var(--ink);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .nav-cta span {
+    font-family: var(--mono);
+    font-size: 13px;
+    transition: transform 0.2s ease;
+  }
+
+  .nav-cta:hover {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+
+  .nav-cta:hover span {
+    transform: translate(2px, -2px);
+  }
+
+  .hero {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(185, 82, 41, 0.065), transparent 34%),
+      var(--paper);
+    overflow: hidden;
+  }
+
+  .hero .container {
+    min-height: 652px;
+    padding-top: 68px;
+    padding-bottom: 82px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(450px, 0.94fr);
+    gap: 64px;
+    align-items: center;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 7px 13px 7px 9px;
+    color: var(--ink-soft);
+    font-size: 10.5px;
+    letter-spacing: 0.11em;
+    line-height: 1;
+  }
+
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rust);
+    box-shadow: 0 0 0 3px rgba(185, 82, 41, 0.13);
+  }
+
+  .hero h1 {
+    margin: 25px 0 23px;
+    font-family: var(--serif);
+    font-size: clamp(56px, 5.4vw, 80px);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+
+  .hero h1 .accent {
+    color: var(--rust);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+
+  .hero h1 .accent::after {
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: 0;
+    bottom: 1px;
+    height: 7px;
+    background: var(--rust);
+    opacity: 0.18;
+    border-radius: 50%;
+    transform: rotate(-1.5deg);
+  }
+
+  .hero-lede {
+    max-width: 500px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 16.5px;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-lede span {
+    display: block;
+  }
+
+  .hero-actions {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    gap: 27px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    min-height: 57px;
+    padding: 0 21px;
+    background: var(--ink);
+    color: var(--cream);
+    border: 1px solid var(--ink);
+    font-size: 13.5px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-primary .btn-price {
+    border-left: 1px solid rgba(247, 239, 223, 0.24);
+    padding-left: 18px;
+    color: #D9CCB8;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary .btn-arrow {
+    font-family: var(--mono);
+    font-size: 15px;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--rust);
+    border-color: var(--rust);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .text-link .arrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--rust);
+  }
+
+  .text-link:hover {
+    color: var(--rust);
+    border-color: var(--rust);
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 48px;
+    padding-top: 21px;
+    border-top: 1px solid var(--line);
+    max-width: 545px;
+  }
+
+  .hero-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-meta strong {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-meta span {
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-visual {
+    position: relative;
+    height: 612px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 91% 4%, transparent 0 97px, rgba(247, 239, 223, 0.2) 98px 99px, transparent 100px 173px, rgba(247, 239, 223, 0.13) 174px 175px, transparent 176px),
+      radial-gradient(circle at 8% 100%, rgba(64, 27, 13, 0.25), transparent 34%),
+      linear-gradient(148deg, #CD6235 0%, #BA4C23 63%, #A33D18 100%);
+    box-shadow: 0 24px 60px rgba(65, 29, 14, 0.17);
+    isolation: isolate;
+  }
+
+  .hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(247, 239, 223, 0.17);
+    pointer-events: none;
+  }
+
+  .hero-visual::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 37%;
+    background-image: repeating-linear-gradient(90deg, rgba(247, 239, 223, 0.065) 0 1px, transparent 1px 58px);
+    pointer-events: none;
+  }
+
+  .visual-top {
+    position: absolute;
+    top: 34px;
+    left: 34px;
+    z-index: 3;
+    color: rgba(247, 239, 223, 0.58);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    line-height: 1.9;
+    letter-spacing: 0.19em;
+  }
+
+  .visual-side {
+    position: absolute;
+    top: 34px;
+    right: 25px;
+    z-index: 3;
+    color: rgba(247, 239, 223, 0.46);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    writing-mode: vertical-rl;
+  }
+
+  .visual-caption {
+    position: absolute;
+    left: 33px;
+    bottom: 27px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: rgba(247, 239, 223, 0.86);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+  }
+
+  .caption-line {
+    width: 28px;
+    height: 1px;
+    background: rgba(247, 239, 223, 0.5);
+  }
+
+  .bag-wrap {
+    position: absolute;
+    z-index: 2;
+    top: 49%;
+    left: 48%;
+    width: 310px;
+    transform: translate(-50%, -50%);
+  }
+
+  .bag {
+    width: 310px;
+    height: 434px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 27px 24px;
+    background:
+      linear-gradient(90deg, rgba(90, 58, 27, 0.18) 0, transparent 11%, transparent 78%, rgba(90, 58, 27, 0.18) 100%),
+      linear-gradient(145deg, #E7D5B6 0%, #F6E9D0 43%, #F1E2C7 72%, #DDC8A5 100%);
+    clip-path: polygon(2.7% 0, 97.3% 0, 100% 3.4%, 100% 100%, 0 100%, 0 3.4%);
+    box-shadow: 0 35px 60px rgba(57, 24, 10, 0.32);
+    transform: rotate(-2.6deg);
+    color: var(--ink);
+  }
+
+  .bag::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0.18), transparent 28%);
+  }
+
+  .bag-seal {
+    margin: -22px -27px 0;
+    height: 24px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #2A241C;
+    color: #DFD1B9;
+    font-family: var(--mono);
+    font-size: 6.6px;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  .bag-brand {
+    margin-top: 25px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .bag-brand > span:first-child {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .bag-brand > span:last-child {
+    color: rgba(32, 28, 22, 0.58);
+    font-family: var(--mono);
+    font-size: 6.4px;
+    line-height: 1.75;
+    letter-spacing: 0.14em;
+    text-align: right;
+  }
+
+  .bag-rule {
+    height: 1px;
+    margin: 17px 0 24px;
+    background: rgba(32, 28, 22, 0.27);
+  }
+
+  .bag-origin {
+    font-family: var(--serif);
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+
+  .bag-origin span {
+    display: block;
+    margin-top: 5px;
+    color: var(--rust-dark);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .bag-notes {
+    margin-top: 19px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(32, 28, 22, 0.22);
+    border-bottom: 1px solid rgba(32, 28, 22, 0.22);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .bag-roast {
+    margin-top: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 7.5px;
+    letter-spacing: 0.09em;
+  }
+
+  .roast-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .roast-dots i {
+    width: 8px;
+    height: 8px;
+    display: block;
+    border-radius: 50%;
+    background: var(--rust);
+  }
+
+  .roast-dots i.off {
+    background: transparent;
+    border: 1px solid rgba(32, 28, 22, 0.35);
+  }
+
+  .bag-weight {
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid rgba(32, 28, 22, 0.22);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.55;
+    letter-spacing: 0.08em;
+  }
+
+  .bag-weight > span:first-child {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .bag-weight > span:last-child {
+    text-align: right;
+    color: rgba(32, 28, 22, 0.6);
+  }
+
+  .hero-sticker {
+    position: absolute;
+    z-index: 4;
+    top: -26px;
+    right: -35px;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: #262019;
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    transform: rotate(9deg);
+    box-shadow: 0 12px 22px rgba(57, 24, 10, 0.25);
+    text-align: center;
+  }
+
+  .hero-sticker::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed rgba(247, 239, 223, 0.38);
+    border-radius: 50%;
+  }
+
+  .hero-sticker span {
+    font-size: 7.5px;
+    letter-spacing: 0.11em;
+    color: #CFC0A9;
+  }
+
+  .hero-sticker strong {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 0.95;
+    font-weight: 700;
+  }
+
+  .facts {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .facts .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 38px;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 41px;
+  }
+
+  .fact {
+    padding-left: 25px;
+    border-left: 1px solid rgba(247, 239, 223, 0.18);
+  }
+
+  .fact:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .fact > span {
+    display: block;
+    margin-bottom: 8px;
+    color: #DE9878;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.13em;
+  }
+
+  .fact p {
+    max-width: 275px;
+    margin: 0;
+    color: rgba(247, 239, 223, 0.7);
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  .fact strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .fact-link {
+    width: 153px;
+    min-height: 55px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--rust);
+    border: 1px solid var(--rust);
+    color: #FFF5E4;
+    font-size: 11.5px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .fact-link span:last-child {
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  .fact-link:hover {
+    background: #D16335;
+    border-color: #D16335;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+  }
+
+  .section-label::before {
+    content: "";
+    width: 25px;
+    height: 1px;
+    flex: none;
+    background: var(--rust);
+  }
+
+  .section-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(44px, 4.1vw, 58px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .beans {
+    padding: 101px 0 94px;
+  }
+
+  .beans .section-head {
+    display: grid;
+    grid-template-columns: 1fr 390px;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 45px;
+  }
+
+  .beans .section-head p {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.9;
+  }
+
+  .bean-stage {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-deep);
+  }
+
+  .bean-info {
+    padding: 43px 52px 45px;
+    display: flex;
+    flex-direction: column;
+    min-height: 548px;
+  }
+
+  .issue {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+  }
+
+  .issue span {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    padding-bottom: 8px;
+  }
+
+  .issue strong {
+    font-family: var(--serif);
+    font-size: 68px;
+    font-weight: 500;
+    color: var(--rust);
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+  }
+
+  .bean-info h3 {
+    margin: 18px 0 14px;
+    font-family: var(--serif);
+    font-size: 43px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .bean-info h3 em {
+    display: block;
+    color: var(--rust);
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .bean-lede {
+    max-width: 425px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 20px;
+  }
+
+  .notes span {
+    padding: 5px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .bean-info dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 26px;
+    margin: auto 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .bean-info dt {
+    margin-bottom: 3px;
+    color: var(--muted);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .bean-info dd {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .bean-art {
+    position: relative;
+    min-height: 548px;
+    overflow: hidden;
+    border-left: 1px solid var(--line-strong);
+    background:
+      radial-gradient(circle at 69% 27%, #D9CEB2 0 126px, rgba(217, 206, 178, 0) 127px),
+      radial-gradient(circle at 22% 110%, rgba(216, 206, 180, 0.13) 0 180px, transparent 181px),
+      linear-gradient(148deg, #77805F 0%, #626A4D 55%, #4F573D 100%);
+    color: var(--cream);
+  }
+
+  .bean-art::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(247, 239, 223, 0.18);
+  }
+
+  .art-kicker {
+    position: absolute;
+    top: 31px;
+    left: 31px;
+    color: rgba(247, 239, 223, 0.62);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    line-height: 1.8;
+  }
+
+  .bean {
+    position: absolute;
+    z-index: 2;
+    width: 70px;
+    height: 99px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 34% 26%, #5D432C 0%, #382617 48%, #241A10 100%);
+    box-shadow: inset -7px -9px 14px rgba(0, 0, 0, 0.32), 0 9px 15px rgba(30, 35, 21, 0.3);
+  }
+
+  .bean::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    width: 9px;
+    height: 74%;
+    border-left: 1.5px solid rgba(226, 208, 174, 0.47);
+    border-radius: 50%;
+    transform: translateX(-50%) rotate(8deg);
+  }
+
+  .bean-a {
+    top: 15%;
+    left: 58%;
+    transform: rotate(31deg);
+  }
+
+  .bean-b {
+    top: 28%;
+    left: 74%;
+    width: 61px;
+    height: 87px;
+    transform: rotate(-24deg);
+  }
+
+  .bean-c {
+    top: 38%;
+    left: 63%;
+    width: 48px;
+    height: 69px;
+    transform: rotate(62deg);
+  }
+
+  .art-sticker {
+    position: absolute;
+    z-index: 4;
+    top: 90px;
+    left: 30px;
+    width: 153px;
+    padding: 14px 15px 13px;
+    background: var(--paper);
+    color: var(--ink);
+    transform: rotate(-3deg);
+    box-shadow: 5px 6px 0 rgba(30, 35, 21, 0.22);
+  }
+
+  .art-sticker span {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .art-sticker strong {
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--serif);
+    font-size: 29px;
+    line-height: 1;
+    color: var(--rust);
+  }
+
+  .art-sticker em {
+    font-style: normal;
+    font-size: 10px;
+    color: var(--ink-soft);
+  }
+
+  .art-number {
+    position: absolute;
+    z-index: 1;
+    right: 22px;
+    bottom: -33px;
+    color: transparent;
+    font-family: var(--serif);
+    font-size: 250px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.08em;
+    -webkit-text-stroke: 1px rgba(247, 239, 223, 0.42);
+    opacity: 0.9;
+  }
+
+  .art-note {
+    position: absolute;
+    right: 27px;
+    top: 45%;
+    color: rgba(247, 239, 223, 0.52);
+    font-family: var(--mono);
+    font-size: 7.5px;
+    letter-spacing: 0.2em;
+    writing-mode: vertical-rl;
+  }
+
+  .art-temp {
+    position: absolute;
+    left: 31px;
+    bottom: 31px;
+    z-index: 4;
+    color: rgba(247, 239, 223, 0.55);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    line-height: 1.9;
+  }
+
+  .next-up {
+    display: grid;
+    grid-template-columns: 108px 1fr 1fr auto;
+    gap: 28px;
+    align-items: center;
+    padding: 20px 27px;
+    border: 1px solid var(--line-strong);
+    border-top: 0;
+  }
+
+  .next-label {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.13em;
+  }
+
+  .next-item {
+    display: flex;
+    align-items: baseline;
+    gap: 11px;
+  }
+
+  .next-item > span {
+    color: var(--rust);
+    font-family: var(--mono);
+    font-size: 9px;
+  }
+
+  .next-item p {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+
+  .next-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .next-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 4px;
+  }
+
+  .next-link:hover {
+    color: var(--rust);
+    border-color: var(--rust);
+  }
+
+  .how {
+    padding: 96px 0 110px;
+    background: var(--paper-deep);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .how .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 60px;
+  }
+
+  .how .section-head > p {
+    max-width: 395px;
+    margin: 0 0 5px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .configurator {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 355px;
+    gap: 38px;
+    align-items: start;
+    margin-top: 47px;
+  }
+
+  .order-form {
+    padding: 0 37px 34px;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 10px 30px rgba(32, 28, 22, 0.045);
+  }
+
+  .step {
+    min-width: 0;
+    margin: 0;
+    padding: 30px 0 31px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .step:last-of-type {
+    border-bottom: 0;
+    padding-bottom: 27px;
+  }
+
+  .step-title {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0 0 19px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .step-index {
+    width: 22px;
+    height: 22px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    margin-right: 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--rust);
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 400;
+  }
+
+  .step-title small {
+    margin-left: 10px;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+
+  .choice {
+    position: relative;
+    min-height: 102px;
+    padding: 14px 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .choice input,
+  .freq-choice input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .choice-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .choice-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .radio-dot {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    margin-top: 2px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .radio-dot::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--rust);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .choice-desc {
+    color: var(--muted);
+    font-size: 10.5px;
+    line-height: 1.7;
+  }
+
+  .choice:hover {
+    border-color: var(--ink);
+  }
+
+  .choice:has(input:checked) {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+    box-shadow: 4px 4px 0 var(--rust);
+    transform: translate(-1px, -1px);
+  }
+
+  .choice:has(input:checked) .choice-desc {
+    color: rgba(247, 239, 223, 0.63);
+  }
+
+  .choice:has(input:checked) .radio-dot {
+    border-color: var(--cream);
+  }
+
+  .choice:has(input:checked) .radio-dot::after {
+    background: var(--rust);
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .choice:has(input:focus-visible),
+  .freq-choice:has(input:focus-visible) {
+    outline: 2px solid var(--rust);
+    outline-offset: 2px;
+  }
+
+  .freq-choice {
+    position: relative;
+    min-height: 124px;
+    padding: 14px 13px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .freq-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .freq-price {
+    margin-top: 3px;
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .freq-price small {
+    margin-right: 1px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .freq-price em {
+    margin-left: 2px;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .freq-desc {
+    color: var(--muted);
+    font-size: 9.5px;
+    line-height: 1.5;
+  }
+
+  .freq-choice:hover {
+    border-color: var(--ink);
+  }
+
+  .freq-choice:has(input:checked) {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+    box-shadow: 4px 4px 0 var(--rust);
+    transform: translate(-1px, -1px);
+  }
+
+  .freq-choice:has(input:checked) .freq-price em,
+  .freq-choice:has(input:checked) .freq-desc {
+    color: rgba(247, 239, 223, 0.62);
+  }
+
+  .freq-choice:has(input:checked) .radio-dot {
+    border-color: var(--cream);
+  }
+
+  .freq-choice:has(input:checked) .radio-dot::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .badge {
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    padding: 2px 7px;
+    background: var(--rust);
+    color: #FFF6E8;
+    font-family: var(--mono);
+    font-size: 7.5px;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+  }
+
+  .freq-choice:has(input:checked) .badge {
+    background: var(--rust);
+    color: #FFF6E8;
+  }
+
+  .address-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field.full {
+    grid-column: 1 / -1;
+  }
+
+  .field > span {
+    color: var(--muted);
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .field input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    padding: 8px 0 9px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.18s ease;
+  }
+
+  .field input::placeholder {
+    color: #A69B89;
+  }
+
+  .field input:focus {
+    border-color: var(--rust);
+  }
+
+  .order-btn {
+    width: 100%;
+    margin-top: 27px;
+    border: 0;
+    background: var(--rust);
+    color: #FFF6E8;
+    min-height: 57px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .btn-price {
+    color: rgba(255, 246, 232, 0.84);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .order-btn:hover {
+    background: var(--rust-dark);
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .order-btn.is-confirmed {
+    background: var(--sage);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .fineprint {
+    margin: 15px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.75;
+  }
+
+  .summary {
+    position: sticky;
+    top: 28px;
+  }
+
+  .summary-card {
+    position: relative;
+    padding: 0 27px 27px;
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: 10px 11px 0 rgba(32, 28, 22, 0.09);
+  }
+
+  .summary-card::before {
+    content: "";
+    display: block;
+    height: 7px;
+    margin: 0 -27px 0;
+    background: var(--rust);
+  }
+
+  .summary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0 15px;
+    border-bottom: 1px solid rgba(247, 239, 223, 0.2);
+    color: #C9BAA4;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.16em;
+  }
+
+  .summary-head span:last-child {
+    color: #DCA082;
+  }
+
+  .summary-price {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    margin-top: 23px;
+    line-height: 1;
+  }
+
+  .summary-price > span {
+    color: #DCA082;
+    font-family: var(--mono);
+    font-size: 15px;
+  }
+
+  .summary-price strong {
+    font-family: var(--serif);
+    font-size: 65px;
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .summary-price em {
+    margin-left: 4px;
+    color: #BDB09B;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-style: normal;
+  }
+
+  .summary-freq {
+    margin: 7px 0 0;
+    color: #BEB19D;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .summary-rule {
+    height: 1px;
+    margin: 20px 0 8px;
+    background-image: linear-gradient(90deg, rgba(247, 239, 223, 0.28) 50%, transparent 50%);
+    background-size: 8px 1px;
+  }
+
+  .summary-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .summary-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 8px 0;
+    border-bottom: 1px dotted rgba(247, 239, 223, 0.16);
+    font-size: 10.5px;
+  }
+
+  .summary-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .summary-list span {
+    color: #998E7D;
+  }
+
+  .summary-list strong {
+    font-weight: 500;
+    color: #E8DDCA;
+    text-align: right;
+  }
+
+  .summary-note {
+    margin-top: 16px;
+    padding: 11px 13px;
+    border-left: 2px solid var(--rust);
+    background: rgba(247, 239, 223, 0.06);
+    color: #B9AC98;
+    font-size: 10px;
+    line-height: 1.75;
+  }
+
+  .summary-quote {
+    margin: 28px 8px 0;
+    color: var(--rust);
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+
+  .summary-quote::before {
+    content: "“";
+    display: block;
+    margin-bottom: -8px;
+    font-family: var(--serif);
+    font-size: 34px;
+    line-height: 1;
+    opacity: 0.7;
+  }
+
+  .price-section {
+    position: relative;
+    overflow: hidden;
+    padding: 103px 0 107px;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .price-section::before {
+    content: "";
+    position: absolute;
+    top: -145px;
+    right: -120px;
+    width: 470px;
+    height: 470px;
+    border: 1px solid rgba(247, 239, 223, 0.07);
+    border-radius: 50%;
+    box-shadow: 0 0 0 65px rgba(247, 239, 223, 0.022), 0 0 0 130px rgba(247, 239, 223, 0.015);
+    pointer-events: none;
+  }
+
+  .price-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 92px;
+    align-items: start;
+  }
+
+  .section-label.light {
+    color: #A99C89;
+  }
+
+  .price-left h2 {
+    margin: 0;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: clamp(43px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+
+  .price-lede {
+    max-width: 480px;
+    margin: 22px 0 0;
+    color: rgba(247, 239, 223, 0.66);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .price-options {
+    max-width: 480px;
+    margin-top: 32px;
+    border-top: 1px solid rgba(247, 239, 223, 0.18);
+  }
+
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(247, 239, 223, 0.14);
+    font-size: 11.5px;
+  }
+
+  .price-row > span:first-child {
+    color: #E7DCC9;
+  }
+
+  .price-row > span:nth-child(2) {
+    color: #8F8372;
+    font-size: 10.5px;
+  }
+
+  .price-row strong {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: #D9CCB8;
+  }
+
+  .price-row.is-current > span:first-child {
+    color: #E99A74;
+  }
+
+  .price-row.is-current strong {
+    color: var(--cream);
+  }
+
+  .price-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 30px;
+  }
+
+  .btn-cream {
+    min-height: 54px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--cream);
+    font-size: 12.5px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-cream span {
+    font-family: var(--mono);
+  }
+
+  .btn-cream:hover {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: var(--cream);
+  }
+
+  .price-actions .text-link {
+    border-color: rgba(247, 239, 223, 0.3);
+    color: rgba(247, 239, 223, 0.64);
+  }
+
+  .price-actions .text-link:hover {
+    color: var(--cream);
+    border-color: var(--cream);
+  }
+
+  .breakdown {
+    padding-top: 3px;
+  }
+
+  .breakdown h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .breakdown > p {
+    margin: 11px 0 0;
+    color: #9C9080;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .cost-bars {
+    margin-top: 26px;
+    border-top: 1px solid rgba(247, 239, 223, 0.18);
+    padding-top: 11px;
+  }
+
+  .cost-row {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr) 43px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 10.5px;
+  }
+
+  .cost-row > span:first-child {
+    color: #C9BBA6;
+  }
+
+  .bar {
+    height: 5px;
+    background: rgba(247, 239, 223, 0.1);
+    overflow: hidden;
+  }
+
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--rust);
+  }
+
+  .bar i.last {
+    background: #897D6B;
+  }
+
+  .cost-value {
+    color: #D4C6B2;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-align: right;
+  }
+
+  .cost-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 9px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(247, 239, 223, 0.28);
+  }
+
+  .cost-total span {
+    color: #BFB19D;
+    font-size: 10.5px;
+  }
+
+  .cost-total strong {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .cost-total strong small {
+    margin-left: 4px;
+    color: #948775;
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-weight: 400;
+  }
+
+  .breakdown-note {
+    max-width: 440px;
+    margin: 26px 0 0;
+    padding-top: 18px;
+    border-top: 1px dotted rgba(247, 239, 223, 0.2);
+    color: #928674;
+    font-size: 10.5px;
+    line-height: 1.85;
+  }
+
+  .faq {
+    padding: 100px 0 99px;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(185, 82, 41, 0.055), transparent 25%),
+      var(--paper);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 106px;
+    align-items: start;
+  }
+
+  .faq-intro {
+    position: sticky;
+    top: 35px;
+  }
+
+  .faq-intro p {
+    max-width: 295px;
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.9;
+  }
+
+  .faq-intro .text-link {
+    margin-top: 20px;
+    font-size: 11.5px;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .faq-list details {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .faq-list summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    transition: color 0.18s ease;
+  }
+
+  .faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-list summary::marker {
+    content: "";
+  }
+
+  .faq-list summary:hover {
+    color: var(--rust);
+  }
+
+  .faq-plus {
+    position: relative;
+    width: 23px;
+    height: 23px;
+    flex: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+  }
+
+  .faq-plus::before,
+  .faq-plus::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: var(--ink-soft);
+    transform: translate(-50%, -50%);
+  }
+
+  .faq-plus::before {
+    width: 9px;
+    height: 1px;
+  }
+
+  .faq-plus::after {
+    width: 1px;
+    height: 9px;
+  }
+
+  .faq-list details[open] summary {
+    color: var(--rust);
+  }
+
+  .faq-list details[open] .faq-plus {
+    transform: rotate(45deg);
+    border-color: var(--rust);
+  }
+
+  .faq-list details[open] .faq-plus::before,
+  .faq-list details[open] .faq-plus::after {
+    background: var(--rust);
+  }
+
+  .faq-answer {
+    max-width: 620px;
+    margin: 0;
+    padding: 0 45px 21px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.95;
+  }
+
+  .faq-answer strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .closing {
+    position: relative;
+    overflow: hidden;
+    padding: 88px 0 91px;
+    background: var(--rust);
+    color: #FFF6E7;
+  }
+
+  .closing::before {
+    content: "山头";
+    position: absolute;
+    right: 4%;
+    bottom: -65px;
+    color: transparent;
+    font-family: var(--serif);
+    font-size: 250px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.1em;
+    -webkit-text-stroke: 1px rgba(255, 246, 231, 0.15);
+    pointer-events: none;
+  }
+
+  .closing .container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 55px;
+  }
+
+  .closing h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(53px, 5.4vw, 76px);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+
+  .closing p {
+    margin: 18px 0 0;
+    color: rgba(255, 246, 231, 0.7);
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  .closing-actions {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    margin-top: 27px;
+  }
+
+  .closing .btn-cream {
+    background: var(--cream);
+    border-color: var(--cream);
+  }
+
+  .closing .btn-cream:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+  }
+
+  .closing-link {
+    color: rgba(255, 246, 231, 0.72);
+    font-size: 11px;
+    border-bottom: 1px solid rgba(255, 246, 231, 0.38);
+    padding-bottom: 4px;
+    transition: color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .closing-link:hover {
+    color: var(--cream);
+    border-color: var(--cream);
+  }
+
+  .cta-seal {
+    width: 162px;
+    height: 162px;
+    flex: none;
+    border: 1px solid rgba(255, 246, 231, 0.45);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    transform: rotate(8deg);
+    position: relative;
+    text-align: center;
+  }
+
+  .cta-seal::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(255, 246, 231, 0.35);
+    border-radius: 50%;
+  }
+
+  .cta-seal span {
+    color: rgba(255, 246, 231, 0.7);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.13em;
+  }
+
+  .cta-seal strong {
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .site-footer {
+    background: #191510;
+    color: #AFA28E;
+    padding: 56px 0 24px;
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1.15fr;
+    gap: 50px;
+    padding-bottom: 48px;
+  }
+
+  .footer-brand .brand {
+    color: var(--cream);
+    margin-bottom: 18px;
+  }
+
+  .footer-brand .brand-mark {
+    border-color: #9F927F;
+  }
+
+  .footer-brand .brand-type small {
+    color: #8F8372;
+  }
+
+  .footer-brand p {
+    max-width: 290px;
+    margin: 0;
+    color: #827665;
+    font-size: 11.5px;
+    line-height: 1.9;
+  }
+
+  .footer-col h4 {
+    margin: 5px 0 16px;
+    color: #8E816F;
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+  }
+
+  .footer-col a,
+  .footer-col p {
+    display: block;
+    margin: 0 0 8px;
+    color: #B7AA96;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .footer-col a:hover {
+    color: var(--cream);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(247, 239, 223, 0.12);
+    color: #746A5C;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-motto {
+    color: #9D907D;
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .form-success {
+    display: none;
+    margin: 13px 0 0;
+    padding: 9px 12px;
+    background: rgba(104, 112, 82, 0.12);
+    border-left: 2px solid var(--sage);
+    color: var(--ink-soft);
+    font-size: 10.5px;
+    line-height: 1.6;
+  }
+
+  .form-success.is-visible {
+    display: block;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1120px) {
+    .container {
+      width: calc(100% - 60px);
+    }
+
+    .hero .container {
+      grid-template-columns: minmax(0, 1fr) minmax(400px, 0.9fr);
+      gap: 42px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 5.8vw, 68px);
+    }
+
+    .main-nav {
+      gap: 24px;
+    }
+
+    .facts .container {
+      gap: 24px;
+    }
+
+    .fact {
+      padding-left: 19px;
+    }
+
+    .beans .section-head {
+      grid-template-columns: 1fr 330px;
+    }
+
+    .bean-info {
+      padding-left: 38px;
+      padding-right: 38px;
+    }
+
+    .bean-info h3 {
+      font-size: 37px;
+    }
+
+    .configurator {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 28px;
+    }
+
+    .order-form {
+      padding-left: 28px;
+      padding-right: 28px;
+    }
+
+    .price-grid {
+      gap: 60px;
+    }
+
+    .faq-grid {
+      gap: 70px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .topbar-mid {
+      display: none;
+    }
+
+    .site-header .container {
+      height: 76px;
+    }
+
+    .main-nav {
+      display: none;
+    }
+
+    .hero .container {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding-top: 57px;
+      padding-bottom: 65px;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+    }
+
+    .hero h1 {
+      font-size: clamp(56px, 9vw, 78px);
+    }
+
+    .hero-visual {
+      height: 580px;
+      max-width: 560px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .facts .container {
+      grid-template-columns: 1fr 1fr;
+      gap: 29px 30px;
+      padding-top: 34px;
+      padding-bottom: 35px;
+    }
+
+    .fact:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .fact-link {
+      width: 100%;
+    }
+
+    .beans .section-head {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .bean-stage {
+      grid-template-columns: 1fr;
+    }
+
+    .bean-info {
+      min-height: 0;
+    }
+
+    .bean-art {
+      min-height: 430px;
+      border-left: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .next-up {
+      grid-template-columns: 1fr 1fr;
+      gap: 17px 25px;
+    }
+
+    .next-label {
+      grid-column: 1 / -1;
+    }
+
+    .next-link {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .how .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+    }
+
+    .configurator {
+      grid-template-columns: 1fr;
+    }
+
+    .summary {
+      position: static;
+      max-width: 480px;
+    }
+
+    .summary-quote {
+      margin-bottom: 0;
+    }
+
+    .price-grid {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+
+    .breakdown {
+      max-width: 620px;
+    }
+
+    .faq-grid {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .faq-intro {
+      position: static;
+    }
+
+    .closing .container {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .cta-seal {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 126px;
+      height: 126px;
+    }
+
+    .cta-seal strong {
+      font-size: 21px;
+    }
+
+    .footer-main {
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 35px;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .container {
+      width: calc(100% - 34px);
+    }
+
+    .topbar .container {
+      justify-content: center;
+      font-size: 9px;
+    }
+
+    .topbar-right {
+      display: none;
+    }
+
+    .site-header .container {
+      height: 68px;
+    }
+
+    .brand-type strong {
+      font-size: 19px;
+    }
+
+    .nav-cta {
+      gap: 10px;
+      padding: 10px 12px;
+      font-size: 11px;
+    }
+
+    .hero .container {
+      padding-top: 42px;
+      padding-bottom: 49px;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 13vw, 58px);
+      letter-spacing: -0.05em;
+      margin-top: 20px;
+    }
+
+    .hero-lede {
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+
+    .hero-lede span {
+      display: inline;
+    }
+
+    .hero-actions {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 27px;
+    }
+
+    .btn-primary {
+      width: 100%;
+    }
+
+    .hero-meta {
+      gap: 13px;
+      margin-top: 36px;
+    }
+
+    .hero-meta strong {
+      font-size: 11px;
+    }
+
+    .hero-meta span {
+      font-size: 9px;
+    }
+
+    .hero-visual {
+      height: 470px;
+    }
+
+    .visual-side {
+      display: none;
+    }
+
+    .bag-wrap {
+      transform: translate(-50%, -50%) scale(0.82);
+    }
+
+    .hero-sticker {
+      top: -11px;
+      right: -20px;
+    }
+
+    .visual-caption {
+      left: 24px;
+      bottom: 20px;
+      font-size: 9px;
+    }
+
+    .facts .container {
+      grid-template-columns: 1fr;
+      gap: 23px;
+    }
+
+    .fact {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .fact p {
+      max-width: none;
+    }
+
+    .beans,
+    .how,
+    .faq {
+      padding-top: 66px;
+      padding-bottom: 68px;
+    }
+
+    .section-title {
+      font-size: 40px;
+    }
+
+    .bean-info {
+      padding: 31px 24px 31px;
+    }
+
+    .bean-info h3 {
+      font-size: 33px;
+    }
+
+    .bean-info h3 em {
+      font-size: 23px;
+    }
+
+    .bean-info dl {
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 18px;
+    }
+
+    .bean-art {
+      min-height: 380px;
+    }
+
+    .art-number {
+      font-size: 205px;
+      right: 8px;
+    }
+
+    .art-sticker {
+      top: 77px;
+      left: 23px;
+    }
+
+    .bean-a {
+      left: 58%;
+    }
+
+    .bean-b {
+      left: 73%;
+    }
+
+    .bean-c {
+      left: 64%;
+    }
+
+    .next-up {
+      grid-template-columns: 1fr;
+      padding: 20px 21px;
+    }
+
+    .next-label,
+    .next-link {
+      grid-column: auto;
+    }
+
+    .how .section-head > p {
+      font-size: 12px;
+    }
+
+    .order-form {
+      padding: 0 19px 25px;
+    }
+
+    .step {
+      padding: 25px 0;
+    }
+
+    .step-title {
+      flex-wrap: wrap;
+    }
+
+    .step-title small {
+      flex-basis: 100%;
+      margin: 5px 0 0 31px;
+    }
+
+    .choice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .choice,
+    .freq-choice {
+      min-height: auto;
+    }
+
+    .address-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .field.full {
+      grid-column: auto;
+    }
+
+    .summary-card {
+      padding-left: 21px;
+      padding-right: 21px;
+    }
+
+    .summary-card::before {
+      margin-left: -21px;
+      margin-right: -21px;
+    }
+
+    .price-section {
+      padding: 69px 0 72px;
+    }
+
+    .price-left h2 {
+      font-size: 41px;
+    }
+
+    .price-actions {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    .btn-cream {
+      width: 100%;
+    }
+
+    .cost-row {
+      grid-template-columns: 92px minmax(0, 1fr) 40px;
+      gap: 9px;
+    }
+
+    .cost-total strong {
+      font-size: 24px;
+    }
+
+    .faq-list summary {
+      padding: 17px 0;
+      font-size: 13px;
+    }
+
+    .faq-answer {
+      padding-right: 28px;
+      font-size: 11.5px;
+    }
+
+    .closing {
+      padding: 65px 0 70px;
+    }
+
+    .closing h2 {
+      font-size: 48px;
+    }
+
+    .closing p {
+      max-width: 300px;
+    }
+
+    .cta-seal {
+      position: static;
+      width: 112px;
+      height: 112px;
+    }
+
+    .closing-actions {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .closing .btn-cream {
+      width: 100%;
+    }
+
+    .site-footer {
+      padding-top: 43px;
+    }
+
+    .footer-main {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 34px;
+    }
+
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+      line-height: 1.8;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>山头咖啡 · 小批量烘焙</span>
+      <span class="topbar-mid">本周日 24:00 截单 <b>周一烘 / 周二寄</b></span>
+      <span class="topbar-right">全国顺丰包邮</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#" aria-label="山头咖啡首页">
+        <span class="brand-mark">山</span>
+        <span class="brand-type">
+          <strong>山头咖啡</strong>
+          <small>SHANTOU COFFEE</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#beans">这一季</a>
+        <a href="#how">怎么订</a>
+        <a href="#price">多少钱</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="nav-cta" href="#subscribe">开始订阅 <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>第 07 批 · 当季豆已上架</div>
+          <h1 id="hero-title">每周一包，<br><span class="accent">刚下烘</span>的当季豆。</h1>
+          <p class="hero-lede">
+            你只管烧水。豆子我们挑，周一烘，周二寄，
+            <span>周四前到你家的柜子。</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#subscribe">
+              <span>开始订阅</span>
+              <span class="btn-price">¥188/月</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <a class="text-link" href="#beans">这周烘什么 <span class="arrow">↓</span></a>
+          </div>
+          <div class="hero-meta" aria-label="订阅概要">
+            <div><strong>150g × 1</strong><span>每周一包</span></div>
+            <div><strong>周一烘 · 周二寄</strong><span>48 小时内发出</span></div>
+            <div><strong>随时暂停</strong><span>没有年约</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="本周咖啡包装：埃塞俄比亚沃卡日晒，150 克">
+          <div class="visual-top">ROASTED WEEKLY<br>SEASON 07 / 2026</div>
+          <div class="visual-side">SMALL BATCH · NO CONTRACT</div>
+          <div class="bag-wrap">
+            <div class="bag">
+              <div class="bag-seal"><span>SHANTOU COFFEE</span><span>SMALL BATCH · SHANGHAI</span></div>
+              <div class="bag-brand">
+                <span>山头</span>
+                <span>当季单品<br>WEEKLY DROP</span>
+              </div>
+              <div class="bag-rule"></div>
+              <div class="bag-origin">埃塞俄比亚<span>沃卡 · 日晒</span></div>
+              <div class="bag-notes">柑橘 / 橙花 / 红茶</div>
+              <div class="bag-roast">
+                <span>浅烘 · LIGHT</span>
+                <span class="roast-dots" aria-hidden="true"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
+              </div>
+              <div class="bag-weight"><span>150 g</span><span>当季单品<br>NO. 07</span></div>
+            </div>
+            <div class="hero-sticker" aria-hidden="true"><span>每周一烘</span><strong>07</strong><span>卖完等下周</span></div>
+          </div>
+          <div class="visual-caption"><span class="caption-line"></span>本周豆：埃塞俄比亚 沃卡 日晒</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="订阅概要：订什么、怎么订、多少钱">
+      <div class="container">
+        <div class="fact">
+          <span>01 / 订什么</span>
+          <p>每周一包 <strong>150g 当季单品豆</strong>，刚好够一周手冲。</p>
+        </div>
+        <div class="fact">
+          <span>02 / 怎么订</span>
+          <p>选口味、选频率、填地址。一分钟，不用注册。</p>
+        </div>
+        <div class="fact">
+          <span>03 / 多少钱</span>
+          <p>按月付，<strong>¥52–188 / 月</strong>。含顺丰，随时停。</p>
+        </div>
+        <a class="fact-link" href="#subscribe"><span>去订第一包</span><span>↘</span></a>
+      </div>
+    </section>
+
+    <section class="beans" id="beans">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">这一季 / SEASON 07</div>
+            <h2 class="section-title">豆子会换，<br>标准不换。</h2>
+          </div>
+          <p>每季挑 3–4 支当季豆，每周一烘。卖完就换，不囤货，也不硬推深烘。</p>
+        </div>
+
+        <div class="bean-stage">
+          <div class="bean-info">
+            <div class="issue"><span>本周烘焙 / BATCH</span><strong>07</strong></div>
+            <h3>埃塞俄比亚<em>沃卡 · 日晒</em></h3>
+            <p class="bean-lede">像一杯放凉了的橙子红茶。酸得干净，甜味在后面。</p>
+            <div class="notes" aria-label="风味">
+              <span>柑橘</span>
+              <span>橙花</span>
+              <span>红茶</span>
+            </div>
+            <dl>
+              <div><dt>产区</dt><dd>盖德布，埃塞俄比亚</dd></div>
+              <div><dt>海拔</dt><dd>1,950–2,100 m</dd></div>
+              <div><dt>处理法</dt><dd>日晒</dd></div>
+              <div><dt>烘焙度</dt><dd>浅烘</dd></div>
+              <div><dt>冲煮建议</dt><dd>92°C · 1:15 · 2:30</dd></div>
+              <div><dt>最佳赏味</dt><dd>烘焙后 7–30 天</dd></div>
+            </dl>
+          </div>
+          <div class="bean-art" aria-hidden="true">
+            <div class="art-kicker">SINGLE ORIGIN<br>NATURAL PROCESS</div>
+            <div class="bean bean-a"></div>
+            <div class="bean bean-b"></div>
+            <div class="bean bean-c"></div>
+            <div class="art-sticker"><span>本季第</span><strong>07 批</strong><em>卖完等下周</em></div>
+            <div class="art-note">LIGHT ROAST · 150 G · ETHIOPIA</div>
+            <div class="art-number">07</div>
+            <div class="art-temp">ROAST DATE<br>11 / 16</div>
+          </div>
+        </div>
+
+        <div class="next-up">
+          <span class="next-label">接下来 / NEXT</span>
+          <div class="next-item"><span>08</span><p>哥伦比亚 · 粉波旁<small>白桃 / 焦糖</small></p></div>
+          <div class="next-item"><span>09</span><p>肯尼亚 · 涅里<small>黑加仑 / 番茄</small></p></div>
+          <a class="next-link" href="#subscribe">按口味配豆 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">怎么订 / HOW IT WORKS</div>
+            <h2 class="section-title">三步。一分钟。</h2>
+          </div>
+          <p>不用选产区，不用算克数。告诉我们你怎么喝，剩下的每周一交给烘焙机。</p>
+        </div>
+
+        <div class="configurator" id="subscribe">
+          <form class="order-form" novalidate>
+            <fieldset class="step">
+              <legend class="step-title">
+                <span class="step-index">01</span>
+                口味偏好
+                <small>决定选豆和烘焙度</small>
+              </legend>
+              <div class="choice-grid">
+                <label class="choice">
+                  <input type="radio" name="taste" value="fruit" checked>
+                  <span class="choice-head"><span class="choice-title">花果香</span><span class="radio-dot"></span></span>
+                  <span class="choice-desc">柑橘、花香、莓果<br>浅烘，酸感明亮</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="taste" value="nut">
+                  <span class="choice-head"><span class="choice-title">坚果可可</span><span class="radio-dot"></span></span>
+                  <span class="choice-desc">焦糖、坚果、黑巧<br>中烘，圆润耐喝</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="taste" value="surprise">
+                  <span class="choice-head"><span class="choice-title">都行，帮我选</span><span class="radio-dot"></span></span>
+                  <span class="choice-desc">每月换一支<br>喝点没喝过的</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="step">
+              <legend class="step-title">
+                <span class="step-index">02</span>
+                送到频率
+                <small>按月付款，可随时停</small>
+              </legend>
+              <div class="choice-grid">
+                <label class="freq-choice">
+                  <input type="radio" name="frequency" value="weekly" checked>
+                  <span class="badge">最多人选</span>
+                  <span class="freq-top"><span>每周一包</span><span class="radio-dot"></span></span>
+                  <span class="freq-price"><small>¥</small>188<em>/月</em></span>
+                  <span class="freq-desc">4 包 · 每包合 ¥47</span>
+                </label>
+                <label class="freq-choice">
+                  <input type="radio" name="frequency" value="biweekly">
+                  <span class="freq-top"><span>每两周一包</span><span class="radio-dot"></span></span>
+                  <span class="freq-price"><small>¥</small>98<em>/月</em></span>
+                  <span class="freq-desc">2 包 · 每包合 ¥49</span>
+                </label>
+                <label class="freq-choice">
+                  <input type="radio" name="frequency" value="monthly">
+                  <span class="freq-top"><span>每月一包</span><span class="radio-dot"></span></span>
+                  <span class="freq-price"><small>¥</small>52<em>/月</em></span>
+                  <span class="freq-desc">1 包 · 每包合 ¥52</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="step">
+              <legend class="step-title">
+                <span class="step-index">03</span>
+                送到哪里
+                <small>发货前会短信确认</small>
+              </legend>
+              <div class="address-grid">
+                <label class="field">
+                  <span>怎么称呼</span>
+                  <input type="text" name="name" autocomplete="name" placeholder="你的名字">
+                </label>
+                <label class="field">
+                  <span>手机号</span>
+                  <input type="tel" name="phone" autocomplete="tel" placeholder="用于发货通知">
+                </label>
+                <label class="field full">
+                  <span>收货地址</span>
+                  <input type="text" name="address" autocomplete="street-address" placeholder="省 / 市 / 区 / 街道门牌">
+                </label>
+              </div>
+            </fieldset>
+
+            <button class="order-btn" type="submit">
+              <span class="btn-label">确认订阅</span>
+              <span class="btn-price">¥188 / 月 →</span>
+            </button>
+            <p class="fineprint">下周一烘，周二寄。按月续费，随时可以在账户里暂停或取消。提交后不会立刻扣款，发货前会短信确认。</p>
+            <p class="form-success" role="status">已记下。发货前我们会短信确认口味和地址，不会发促销短信。</p>
+          </form>
+
+          <aside class="summary" aria-label="订阅小结">
+            <div class="summary-card">
+              <div class="summary-head"><span>你的订阅 / MONTHLY</span><span>按 月</span></div>
+              <div class="summary-price"><span>¥</span><strong id="summaryPrice">188</strong><em>/月</em></div>
+              <p class="summary-freq" id="summaryFreq">每周一包 · 每月 4 包</p>
+              <div class="summary-rule"></div>
+              <ul class="summary-list">
+                <li><span>口味</span><strong id="summaryTaste">花果香</strong></li>
+                <li><span>每包</span><strong>150g 当季单品</strong></li>
+                <li><span>运费</span><strong>顺丰包邮</strong></li>
+                <li><span>下次烘焙</span><strong>11 月 16 日</strong></li>
+              </ul>
+              <div class="summary-note">随时暂停。取消不用打电话，也不用编理由。</div>
+            </div>
+            <p class="summary-quote">不教你品咖啡，<br>只保证它新鲜。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-section" id="price">
+      <div class="container">
+        <div class="price-grid">
+          <div class="price-left">
+            <div class="section-label light">多少钱 / THE PRICE</div>
+            <h2>按月付。<br>随时停。<br>没有别的。</h2>
+            <p class="price-lede">没有押金，没有年费，也没有「首月一元、次月原价」。含顺丰，价格就是价格。</p>
+
+            <div class="price-options" aria-label="各频率价格">
+              <div class="price-row is-current"><span>每周一包</span><span>4 包 / 月</span><strong>¥188 / 月</strong></div>
+              <div class="price-row"><span>每两周一包</span><span>2 包 / 月</span><strong>¥98 / 月</strong></div>
+              <div class="price-row"><span>每月一包</span><span>1 包 / 月</span><strong>¥52 / 月</strong></div>
+            </div>
+
+            <div class="price-actions">
+              <a class="btn-cream" href="#subscribe">去订一包 <span>→</span></a>
+              <a class="text-link" href="#faq">还有问题？ <span class="arrow">↓</span></a>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <h3>一包 ¥47，<br>摊开给你看。</h3>
+            <p>以每周一包、每包 150g 计算，含包装与寄送。</p>
+            <div class="cost-bars" aria-label="单包成本构成">
+              <div class="cost-row">
+                <span>生豆</span>
+                <span class="bar"><i style="width:38%"></i></span>
+                <span class="cost-value">¥18</span>
+              </div>
+              <div class="cost-row">
+                <span>烘焙与损耗</span>
+                <span class="bar"><i style="width:19%"></i></span>
+                <span class="cost-value">¥9</span>
+              </div>
+              <div class="cost-row">
+                <span>包装与耗材</span>
+                <span class="bar"><i style="width:9%"></i></span>
+                <span class="cost-value">¥4</span>
+              </div>
+              <div class="cost-row">
+                <span>顺丰与人工</span>
+                <span class="bar"><i style="width:26%"></i></span>
+                <span class="cost-value">¥12</span>
+              </div>
+              <div class="cost-row">
+                <span>山头留下</span>
+                <span class="bar"><i class="last" style="width:8%"></i></span>
+                <span class="cost-value">¥4</span>
+              </div>
+            </div>
+            <div class="cost-total"><span>一包 150g 当季豆</span><strong>¥47<small>/ 包</small></strong></div>
+            <p class="breakdown-note">生豆价格会涨。我们宁可换一支豆，也不偷偷减克数。每周一包按月付，停的时候不用结算，也不会扣下一期。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="faq-intro">
+            <div class="section-label">常见问题 / FAQ</div>
+            <h2 class="section-title">该问的，<br>都写在这儿。</h2>
+            <p>没写到的，发微信问。我们不设客服话术，看到就回。</p>
+            <a class="text-link" href="#subscribe">直接订一包 <span class="arrow">→</span></a>
+          </div>
+
+          <div class="faq-list">
+            <details open>
+              <summary>我不懂咖啡，能订吗？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p class="faq-answer">能。你只需要知道自己平时喝不喝酸的。选「花果香」「坚果可可」或「都行」，剩下的我们配。每包会附一张小卡片，写清楚怎么冲，不考试。</p>
+            </details>
+            <details>
+              <summary>一包 150g 能喝多久？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p class="faq-answer">按一杯 15g、每天一杯算，大约 10 杯，刚好一周。如果你喝得少，选每两周一包或每月一包，别让豆子放到不新鲜。</p>
+            </details>
+            <details>
+              <summary>真的可以随时停吗？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p class="faq-answer">可以。在账户里点暂停或取消，下一期就不扣款。不用打电话，也不用说明理由。已经寄出的那包照常送。</p>
+            </details>
+            <details>
+              <summary>豆子是磨好的吗？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p class="faq-answer">默认发整豆，风味留得久一点。需要代磨的话，下单后回复发货短信「磨粉 + 器具」，我们按手冲粗细磨好。磨粉后建议两周内喝完。</p>
+            </details>
+            <details>
+              <summary>运费怎么算？多久能收到？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p class="faq-answer">全国顺丰包邮，价格里已经含了。周日 24:00 前下单，周一烘焙，周二寄出，一般周三至周四到。节假日顺延，会提前短信说一声。</p>
+            </details>
+            <details>
+              <summary>能指定某一支豆子吗？<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p class="faq-answer">订阅按口味偏好配当季豆，不能指定具体批次。如果某支特别喜欢，可以在会员页看本季豆单，单包复购。我们不大囤货，卖完就是卖完。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="container">
+        <div>
+          <h2 id="closing-title">下周的豆子，<br>周一见。</h2>
+          <p>周日 24:00 前下单，赶上本周烘焙。周二寄出，周四前到。</p>
+          <div class="closing-actions">
+            <a class="btn-cream" href="#subscribe">订第一包 <span>¥188/月 · 每周一包 →</span></a>
+            <a class="closing-link" href="#faq">先看看常见问题</a>
+          </div>
+        </div>
+        <div class="cta-seal" aria-hidden="true">
+          <span>NO. 07</span>
+          <strong>周一烘</strong>
+          <span>周二寄 · 可随时停</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#" aria-label="山头咖啡首页">
+            <span class="brand-mark">山</span>
+            <span class="brand-type"><strong>山头咖啡</strong><small>SHANTOU COFFEE</small></span>
+          </a>
+          <p>小批量烘焙，当季直送。<br>上海闵行，每周一开炉。</p>
+        </div>
+        <div class="footer-col">
+          <h4>订阅 / SUBSCRIBE</h4>
+          <a href="#beans">这一季的豆子</a>
+          <a href="#how">怎么订</a>
+          <a href="#price">价格与运费</a>
+          <a href="#faq">常见问题</a>
+        </div>
+        <div class="footer-col">
+          <h4>关于 / ABOUT</h4>
+          <a href="#">烘焙间</a>
+          <a href="#">本季豆单</a>
+          <a href="#">冲煮小卡片</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系 / CONTACT</h4>
+          <p>微信：shantou_coffee</p>
+          <p>hello@shantou.coffee</p>
+          <p>周一至周五 10:00–18:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 山头咖啡 · 上海</span>
+        <span class="footer-motto">不装腔，只装豆。</span>
+        <span>小批量烘焙 / 当季直送</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var form = document.querySelector('.order-form');
+  if (!form) return;
+
+  var offers = {
+    weekly: { price: 188, packs: 4, label: '每周一包' },
+    biweekly: { price: 98, packs: 2, label: '每两周一包' },
+    monthly: { price: 52, packs: 1, label: '每月一包' }
+  };
+  var tastes = {
+    fruit: '花果香',
+    nut: '坚果可可',
+    surprise: '都行，帮我选'
+  };
+
+  var summaryPrice = document.getElementById('summaryPrice');
+  var summaryFreq = document.getElementById('summaryFreq');
+  var summaryTaste = document.getElementById('summaryTaste');
+  var orderBtn = form.querySelector('.order-btn');
+  var btnPrice = form.querySelector('.btn-price');
+  var success = form.querySelector('.form-success');
+
+  function updateSummary() {
+    var freqInput = form.querySelector('input[name="frequency"]:checked');
+    var tasteInput = form.querySelector('input[name="taste"]:checked');
+    if (!freqInput || !tasteInput) return;
+
+    var offer = offers[freqInput.value];
+    summaryPrice.textContent = offer.price;
+    summaryFreq.textContent = offer.label + ' · 每月 ' + offer.packs + ' 包';
+    summaryTaste.textContent = tastes[tasteInput.value];
+    btnPrice.textContent = '¥' + offer.price + ' / 月 →';
+
+    orderBtn.classList.remove('is-confirmed');
+    form.querySelector('.btn-label').textContent = '确认订阅';
+    success.classList.remove('is-visible');
+  }
+
+  form.querySelectorAll('input[name="frequency"], input[name="taste"]').forEach(function (input) {
+    input.addEventListener('change', updateSummary);
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var required = form.querySelectorAll('input[name="name"], input[name="phone"], input[name="address"]');
+    var firstEmpty = null;
+    required.forEach(function (input) {
+      var value = input.value.trim();
+      if (!value && !firstEmpty) firstEmpty = input;
+    });
+
+    if (firstEmpty) {
+      firstEmpty.focus();
+      firstEmpty.style.borderColor = 'var(--rust)';
+      return;
+    }
+
+    orderBtn.classList.add('is-confirmed');
+    form.querySelector('.btn-label').textContent = '已记下，周一见';
+    btnPrice.textContent = '✓';
+    success.classList.add('is-visible');
+  });
+
+  form.querySelectorAll('input[type="text"], input[type="tel"]').forEach(function (input) {
+    input.addEventListener('input', function () {
+      input.style.borderColor = '';
+    });
+  });
+})();
+</script>
+</body>
+</html>

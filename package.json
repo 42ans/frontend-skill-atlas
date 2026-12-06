@@ -1,0 +1,43 @@
+{
+  "name": "frontend-skill-atlas",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "description": "Frontend design knowledge and skills for LLMs, sourced from professional books, official guidelines, and published practitioner rule sets.",
+  "scripts": {
+    "extract": "node tools/pdf-extract.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "qa": "node tools/qa.mjs",
+    "lint": "node tools/lint-atlas.mjs",
+    "build": "node tools/build-atlas.mjs",
+    "tables": "node tools/build-tables.mjs",
+    "core-purity": "node tools/core-purity.mjs",
+    "scan": "node tools/scan.mjs",
+    "scan:render": "node tools/render-check.mjs",
+    "detect": "node tools/detect-coverage.mjs",
+    "verify-atoms": "node tools/verify-atoms.mjs",
+    "verify-quotes": "node tools/verify-quotes.mjs",
+    "coverage": "node tools/coverage.mjs",
+    "selfcheck": "node tools/selfcheck.mjs",
+    "license-check": "node tools/license-check.mjs",
+    "review-queue": "node tools/review-queue.mjs --why",
+    "test:scan": "node tools/scan-test.mjs",
+    "test:render": "node tools/render-check.mjs --selftest",
+    "plugin": "node tools/build-plugin.mjs",
+    "plugin-check": "node tools/build-plugin.mjs --check",
+    "dev:plugin": "node tools/watch-plugin.mjs",
+    "plugin-test": "node tools/plugin-test.mjs",
+    "vendor-licenses": "node tools/vendor-licenses.mjs",
+    "review-packet": "node tools/review-packet.mjs",
+    "eval:prep": "node tools/eval-prep.mjs",
+    "eval:run": "node tools/eval-run.mjs",
+    "eval:measure": "node tools/eval-measure.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-skill": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.2.2-rc.1",
+    "@deepseek-ai/schemastery": "^3.19.0",
+    "@napi-rs/canvas": "1.1.1",
+    "pdfjs-dist": "6.5.438"
+  }
+}

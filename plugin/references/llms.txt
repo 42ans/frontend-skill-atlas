@@ -1,0 +1,35 @@
+# LLM 前端技能图鉴
+
+> 729 条已溯源的前端设计知识，来自人类专业书、官方规范与业界公开的规则集，按 9 个模块组织。
+
+## 怎么用（先读这条）
+
+只读本页或 `references/AGENTS.md` 就开工，等于只拿到一张目录——本页是索引。
+先读 `skills/frontend-design/SKILL.md`，按它的路由装 1–3 个模块技能；模块技能里有一张分区目录，
+目录指向 `skills/<技能>/tables/<分区>.md`；要改的那 3–5 条，再去 `references/atlas/<域>/<ID>.md` 取原文与页码。
+
+**不要把表通读完**：729 条读完也记不住，你要的是这次要改的那几条。
+
+## 入口
+
+- `skills/frontend-design/SKILL.md` — 启动技能：路由 + 三条硬流程 + 五条禁令
+- `skills/<技能>/SKILL.md` — 模块导览：目录 + 怎么挑 + 这个模块最容易犯的 5 条
+- `references/atlas/<域>/<ID>.md` — 原文：断言、体征、修复、正反例、引文与页码
+- `references/packs/<域>.md`、`references/rules/<域>.md`、`references/tells/catalog.md` — 没有模块目录时的退路
+- `references/AGENTS.md` — P0 不许出错的清单 · `references/atoms.json` — 机器索引
+
+## 模块 → 技能
+
+| 模块 | 技能 |
+| --- | --- |
+| 视觉效果 | `ui-design` |
+| 内容文案 | `copywriting` |
+| 无障碍 | `accessibility-review` |
+| 数据可视化 | `dataviz` |
+| 设计系统与令牌 | `design-system` |
+| 用户体验 | `ux-design` |
+| 动效 | `motion-design` |
+| 性能与安全 | `perf-security` |
+| 工具与框架 | `tooling` |
+
+计划中、还没有条目的模块：国际化与本地化、架构与状态。**没有技能**——库里没有出处，不要假装有。

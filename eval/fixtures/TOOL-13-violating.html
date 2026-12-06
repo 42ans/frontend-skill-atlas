@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>组件上挂了 propTypes</title></head>
+<body>
+<div id="root"></div>
+<script type="module">
+function Badge({ tone }) {
+  return <span className={tone}>新</span>;
+}
+Badge.propTypes = {
+  tone: () => null,
+};
+export default Badge;
+</script>
+</body>
+</html>

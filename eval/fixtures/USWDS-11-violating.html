@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>编辑资料</title>
+<style>
+.close { position: absolute; top: 8px; right: 8px; }
+</style>
+</head>
+<body>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="title">
+  <button class="close" aria-label="关闭">×</button>
+  <h2 id="title">编辑资料</h2>
+  <label for="name">姓名</label>
+  <input id="name" type="text">
+  <button>保存</button>
+</div>
+<script>
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') document.querySelector('.modal').hidden = true;
+});
+</script>
+</body>
+</html>

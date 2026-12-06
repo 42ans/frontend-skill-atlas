@@ -1,0 +1,16 @@
+{
+  "id": "ui",
+  "title": "视觉效果",
+  "status": "ready",
+  "skill": "ui-design",
+  "domains": [
+    "typography",
+    "color",
+    "layout",
+    "space",
+    "icon",
+    "depth"
+  ],
+  "summary": "排版、颜色、布局、间距、图标、纵深——一屏看起来对不对。",
+  "order": 1
+}

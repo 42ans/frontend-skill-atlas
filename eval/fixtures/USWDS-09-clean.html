@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>日期</title>
+</head>
+<body>
+<label for="day">日</label>
+<input id="day" maxlength="2" inputmode="numeric">
+<label for="year">年</label>
+<input id="year" maxlength="4" inputmode="numeric">
+<script>
+const day = document.getElementById('day');
+day.addEventListener('input', () => {
+  day.setAttribute('aria-invalid', day.value.length > 2 ? 'true' : 'false');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>账户设置</title>
+</head>
+<body>
+<button id="open">打开设置</button>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <h2 id="mt">账户设置</h2>
+  <label for="mail">邮箱</label>
+  <input id="mail" type="email">
+  <button>保存</button>
+</div>
+<script>
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') document.querySelector('.modal').hidden = true;
+});
+</script>
+</body>
+</html>

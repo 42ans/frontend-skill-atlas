@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>筛选</title>
+</head>
+<body>
+  <main>
+    <h1>按国家筛选</h1>
+    <form action="/results" method="get">
+      <label for="country">国家</label>
+      <select id="country" name="country" onchange="this.form.submit()">
+        <option value="">- 请选择 -</option>
+        <option value="cn">中国</option>
+        <option value="jp">日本</option>
+      </select>
+      <button type="submit">查看结果</button>
+    </form>
+  </main>
+</body>
+</html>

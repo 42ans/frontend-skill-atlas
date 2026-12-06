@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>姓名</title>
+  <style>
+    #full-name { width: 100%; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>你的姓名</h1>
+    <form action="/name" method="post">
+      <label for="full-name">姓名</label>
+      <input id="full-name" name="full-name" type="text">
+      <button type="submit">保存</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById('full-name').addEventListener('blur', function () {
+      this.value = this.value.trim();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# 把本包注册成一个技能提供者。
+# 与官方 dsh-skill-badge 的做法一致：bundle 的 patch 只做「插入一个插件」这一件事，
+# 真正的目录与正文由 lib/index.js 在运行时从本包自己的 skills/ 读。
+- insert:
+    - id: frontend-skill-atlas
+      name: 'dsh-skill-frontend-atlas'

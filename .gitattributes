@@ -1,0 +1,14 @@
+# 统一换行：仓库里一律 LF，检出时不按平台改。
+# 生成的 dist/ 与 plugin/ 是按字节比对的（build-* --check），
+# 一旦检出时被转成 CRLF，闸门会报「不同步」——所以必须钉死。
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.pdf binary
+*.zip binary
+*.woff binary
+*.woff2 binary

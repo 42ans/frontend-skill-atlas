@@ -1,0 +1,18 @@
+{
+  "id": "arch-state",
+  "title": "架构与状态",
+  "status": "planned",
+  "domains": [],
+  "routing": [
+    "状态管理",
+    "架构",
+    "数据流",
+    "缓存",
+    "分层",
+    "store",
+    "redux",
+    "architecture"
+  ],
+  "summary": "不依赖框架的分层、数据流、缓存与失效。",
+  "order": 10
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>用默认参数替代 propTypes</title></head>
+<body>
+<div id="root"></div>
+<script type="module">
+function Badge({ tone = 'neutral' }) {
+  return <span className={tone}>新</span>;
+}
+export default Badge;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "perf-security",
+  "title": "性能与安全",
+  "status": "thin",
+  "domains": [
+    "perf"
+  ],
+  "routing": [
+    "性能",
+    "首屏",
+    "加载速度",
+    "包体积",
+    "懒加载",
+    "安全",
+    "xss",
+    "csrf",
+    "csp",
+    "注入",
+    "performance",
+    "security"
+  ],
+  "summary": "加载预算、渲染成本、注入与信任边界。",
+  "order": 9,
+  "skill": "perf-security"
+}

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>树上的男爵 · 11 月 28 日读书会｜页边书店</title>
+<meta name="description" content="页边书店第 14 期共读《树上的男爵》，11 月 28 日周六 19:00，45 元一位，现场付。">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    /* 间距尺度：以 16 为基准，相邻两档差 ≥ 25% */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+
+    /* 灰阶偏暖（纸），色阶固定，不现算 */
+    --paper: hsl(38 34% 96%);
+    --paper-2: hsl(36 26% 92%);
+    --surface: hsl(40 44% 99%);
+    --line: hsl(34 16% 87%);
+    --line-strong: hsl(34 14% 76%);
+    --ink: hsl(28 14% 12%);
+    --ink-2: hsl(28 9% 24%);
+    --ink-3: hsl(28 8% 37%);
+    --cream: hsl(40 44% 93%);
+    --accent: hsl(353 46% 33%);
+    --accent-hover: hsl(353 48% 26%);
+    --accent-soft: hsl(353 42% 95%);
+    --accent-edge: hsl(353 40% 48%);
+    --leaf-top: hsl(160 20% 28%);
+    --leaf-bottom: hsl(174 24% 14%);
+
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    background-color: var(--paper);
+    background-image: radial-gradient(1100px 420px at 50% -60px, hsl(38 46% 98%), hsla(38 46% 98% / 0) 72%);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2 { color: var(--ink); text-wrap: balance; }
+  p { margin: 0; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  ::selection { background: var(--accent-soft); color: var(--accent); }
+
+  .prose, .ask li, .lede, .run .what, .prep, .form-error, .done-line { text-wrap: pretty; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  [hidden] { display: none !important; }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  /* ---------- 顶栏：只有身份与期数，不放假导航 ---------- */
+  .top { border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    height: 64px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: .06em;
+    color: var(--ink);
+  }
+  .brand-mark {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 1px;
+    transform: translateY(-1px);
+  }
+  .top-meta { font-size: 13px; color: var(--ink-3); letter-spacing: .02em; }
+
+  /* ---------- 主体 ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 368px;
+    align-items: start;
+    gap: var(--space-8);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-9);
+  }
+
+  /* 下半场：两块阅读内容横跨两栏，避免右栏拖出一大片空白 */
+  .details {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  /* 主角一：书名 */
+  .hero {
+    display: grid;
+    grid-template-columns: 152px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .cover {
+    position: relative;
+    width: 152px;
+    aspect-ratio: 2 / 3;
+    border-radius: 2px 6px 6px 2px;
+    padding: var(--space-5) var(--space-4);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    background:
+      radial-gradient(120% 70% at 18% 0%, hsl(160 22% 34%) 0%, hsla(160 22% 34% / 0) 62%),
+      linear-gradient(162deg, var(--leaf-top) 0%, var(--leaf-bottom) 100%);
+    box-shadow:
+      0 1px 1px hsl(28 30% 20% / .22),
+      0 8px 18px hsl(28 30% 20% / .16),
+      0 20px 40px hsl(28 30% 20% / .10);
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 9px;
+    border-radius: 2px 0 0 2px;
+    background: linear-gradient(90deg, hsl(174 30% 8% / .55), hsl(174 30% 8% / 0));
+  }
+  .cover-frame {
+    position: absolute;
+    inset: var(--space-3);
+    border: 1px solid hsl(40 40% 90% / .22);
+    border-radius: 1px;
+  }
+  .cover-title {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: .14em;
+    color: hsl(40 42% 91%);
+    text-shadow: 0 1px 0 hsl(174 30% 8% / .45);
+  }
+  .cover-author {
+    position: absolute;
+    left: var(--space-5);
+    bottom: var(--space-5);
+    writing-mode: vertical-rl;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: .16em;
+    color: hsl(40 26% 76%);
+  }
+
+  .kicker {
+    margin-bottom: var(--space-3);
+    font-size: 12px;
+    letter-spacing: .1em;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0 0 var(--space-3);
+    font-family: var(--serif);
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+
+  .byline {
+    margin-bottom: var(--space-4);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  .lede {
+    max-width: 26em;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+
+  /* ---------- 四个事实 ---------- */
+  .facts {
+    margin: 0;
+    padding: var(--space-6);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      0 1px 2px hsl(28 25% 25% / .06),
+      0 8px 20px hsl(28 25% 25% / .06);
+    display: grid;
+    gap: var(--space-5);
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+  .fact + .fact {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .fact dt {
+    font-size: 12px;
+    letter-spacing: .08em;
+    color: var(--ink-3);
+  }
+  .fact dd { margin: 0; }
+  .fact-main {
+    display: block;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .fact-sub {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 正文段落 ---------- */
+  .block { margin-bottom: var(--space-7); }
+  .block:last-child { margin-bottom: 0; }
+  .details .block { margin-bottom: 0; }
+
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+
+  .prose {
+    max-width: 32em;
+    margin-bottom: var(--space-5);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .ask {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+    max-width: 30em;
+  }
+  .ask li { font-size: 17px; line-height: 1.75; }
+  .ask li::marker { color: var(--ink-3); font-size: 15px; }
+
+  .run {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .run li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    max-width: 34em;
+  }
+  .run .when {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .run .what { font-size: 17px; line-height: 1.7; }
+  .run .what strong { color: var(--ink); font-weight: 600; }
+
+  .prep {
+    margin-top: var(--space-5);
+    max-width: 32em;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 报名卡：主角二 ---------- */
+  .signup {
+    padding: var(--space-6);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      0 1px 2px hsl(28 25% 25% / .06),
+      0 10px 24px hsl(28 25% 25% / .07),
+      0 28px 48px hsl(28 25% 25% / .05);
+  }
+
+  .card-kicker {
+    margin-bottom: var(--space-2);
+    font-size: 12px;
+    letter-spacing: .08em;
+    color: var(--accent);
+  }
+  .signup h2 {
+    margin: 0 0 var(--space-2);
+    font-size: 26px;
+    line-height: 1.35;
+  }
+  .card-sub {
+    margin-bottom: var(--space-5);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-3);
+  }
+
+  .seats { margin-bottom: var(--space-6); }
+  .seats-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .seats-left { color: var(--accent); font-weight: 600; }
+  .meter {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--paper-2);
+    box-shadow: inset 0 1px 1px hsl(28 20% 30% / .12);
+    overflow: hidden;
+  }
+  .meter span {
+    display: block;
+    height: 100%;
+    width: 66%;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .field { margin-bottom: var(--space-4); }
+  .field label {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .tag {
+    padding: 0 var(--space-1);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  input[type="text"],
+  input[type="tel"],
+  textarea {
+    display: block;
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 2px hsl(28 20% 30% / .09);
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1; }
+  input:hover, textarea:hover { border-color: var(--ink-3); }
+  input[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .help {
+    margin-top: var(--space-2);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  .form-error {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: 6px;
+    background: var(--accent-soft);
+    box-shadow: inset 2px 0 0 var(--accent);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--accent);
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: var(--space-4) var(--space-5);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--cream);
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 var(--accent-edge),
+      0 2px 4px hsl(28 25% 25% / .18),
+      0 10px 18px hsl(28 25% 25% / .12);
+    transition: background-color .12s ease, transform .12s ease;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-quiet {
+    color: var(--ink-2);
+    background: var(--paper-2);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .btn-quiet:hover { background: var(--paper); }
+
+  .form-note {
+    margin-top: var(--space-4);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-3);
+  }
+  .form-alt {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-3);
+  }
+
+  .done-line { margin-bottom: var(--space-3); font-size: 15px; line-height: 1.7; }
+  .done-note { margin-bottom: var(--space-5); font-size: 13px; line-height: 1.7; color: var(--ink-3); }
+
+  /* ---------- 步行示意（CSS 画的，不是图片） ---------- */
+  .side { display: grid; gap: var(--space-5); align-content: start; }
+
+  .map { margin: var(--space-5) 0 0; }
+  .map-art {
+    position: relative;
+    height: 92px;
+    border-radius: var(--radius-md);
+    background: hsl(40 18% 93%);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .route {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    top: 35px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 5px, hsla(353 46% 33% / 0) 5px 11px);
+    opacity: .55;
+  }
+  .walk {
+    position: absolute;
+    left: 50%;
+    top: 36px;
+    transform: translate(-50%, -50%);
+    padding: 0 var(--space-2);
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--ink-3);
+    background: hsl(40 18% 93%);
+  }
+  .pin { position: absolute; top: 36px; transform: translateY(-50%); }
+  .pin-metro {
+    left: 16px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 0 0 2px var(--ink-3);
+  }
+  .pin-shop {
+    right: 16px;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .map-label {
+    position: absolute;
+    top: 50px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .label-metro { left: 12px; }
+  .label-shop { right: 8px; }
+  .map figcaption {
+    margin-top: var(--space-2);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 页脚 ---------- */
+  .foot { border-top: 1px solid var(--line); background: var(--paper-2); }
+  .foot-inner {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+  }
+  .foot-brand {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: .08em;
+    color: var(--ink);
+  }
+  .foot p { font-size: 13px; line-height: 1.9; color: var(--ink-3); }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+    .side { gap: var(--space-6); }
+    .details { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+    .hero { grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-5); }
+    .cover { width: 112px; }
+    .cover-title { font-size: 22px; }
+    h1 { font-size: 34px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="page top-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>页边书店</div>
+    <p class="top-meta">读书会 · 第 14 期 · 11 月 28 日 周六</p>
+  </div>
+</header>
+
+<main class="page layout">
+
+  <div class="column">
+
+    <section class="hero" aria-labelledby="book-title">
+      <div class="cover" aria-hidden="true">
+        <span class="cover-frame"></span>
+        <span class="cover-title">树上的男爵</span>
+        <span class="cover-author">伊塔洛·卡尔维诺</span>
+      </div>
+
+      <div>
+        <p class="kicker">第 14 期共读</p>
+        <h1 id="book-title">树上的男爵</h1>
+        <p class="byline">伊塔洛·卡尔维诺 著 · 吴正仪 译 · 译林出版社 · 264 页</p>
+        <p class="lede">十二岁的柯希莫跟家里吵了一架，爬上花园那棵树，说以后就住上面。他在树上住了五十多年，救过火，也恋爱过，直到老了都没有再踩过地面。</p>
+      </div>
+    </section>
+
+    <dl class="facts">
+      <div class="fact">
+        <dt>时间</dt>
+        <dd>
+          <span class="fact-main">11 月 28 日 周六 · 19:00–21:00</span>
+          <span class="fact-sub">18:40 开始入场</span>
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>地点</dt>
+        <dd>
+          <span class="fact-main">页边书店 二楼阅读室</span>
+          <span class="fact-sub">越秀区 惠吉西二坊 7 号 · 地铁 1 号线西门口站 B 口，步行 6 分钟</span>
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>领读人</dt>
+        <dd>
+          <span class="fact-main">林岚</span>
+          <span class="fact-sub">页边书店店主。之前在出版社做了六年文学编辑，这本书她读过三遍。</span>
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>费用</dt>
+        <dd>
+          <span class="fact-main">45 元 / 人</span>
+          <span class="fact-sub">现场付，含一杯手冲或茶。学生 30 元，出示学生证。</span>
+        </dd>
+      </div>
+    </dl>
+
+    <figure class="map">
+      <div class="map-art" role="img" aria-label="示意图：从地铁 1 号线西门口站 B 口到页边书店，步行六分钟">
+        <span class="route"></span>
+        <span class="walk">步行 6 分钟</span>
+        <span class="pin pin-metro"></span>
+        <span class="pin pin-shop"></span>
+        <span class="map-label label-metro">西门口站 B 口</span>
+        <span class="map-label label-shop">页边书店</span>
+      </div>
+      <figcaption>B 口出来沿惠吉西路往南，看到门口摆着黑板的那栋楼，上二楼。</figcaption>
+    </figure>
+
+  </div>
+
+  <aside class="side" aria-labelledby="signup-title">
+
+    <div class="signup" id="signup">
+      <div id="picker">
+        <p class="card-kicker">11 月 28 日 · 周六 19:00</p>
+        <h2 id="signup-title">报名这一场</h2>
+        <p class="card-sub">45 元一位，现场付。填两项就能留座。</p>
+
+        <div class="seats">
+          <div class="seats-top">
+            <span>18 席 · 已报 12 人</span>
+            <span class="seats-left">还剩 6 席</span>
+          </div>
+          <div class="meter" role="img" aria-label="十八个座位，已报十二个"><span></span></div>
+        </div>
+
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="f-name">姓名 <span class="tag">必填</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="怎么称呼你">
+          </div>
+
+          <div class="field">
+            <label for="f-phone">手机号 <span class="tag">必填</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="11 位手机号" aria-describedby="phone-help">
+            <p class="help" id="phone-help">活动前一天发一条提醒，不会给别家。</p>
+          </div>
+
+          <div class="field">
+            <label for="f-question">想聊的问题 <span class="tag">选填</span></label>
+            <textarea id="f-question" name="question" rows="3" placeholder="带着一个问题来，聊的时候好开口"></textarea>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button class="btn" type="submit">留座 · 45 元现场付</button>
+
+          <p class="form-note">提交后会收到一条确认短信。临时来不了，回复那条短信说一声就行。</p>
+          <p class="form-alt">不想填表：到店里说一声，或者打 <span class="num">020-8730 2145</span>。</p>
+        </form>
+      </div>
+
+      <div id="done" hidden>
+        <p class="card-kicker">11 月 28 日 · 周六 19:00</p>
+        <h2 id="done-title" tabindex="-1">座位留好了</h2>
+        <p class="done-line">页边书店二楼，18:40 开始入场。45 元到场再付。</p>
+        <p class="done-note" id="done-note">确认短信会发到 186 **** 4471。来不了就回那条短信。</p>
+        <button class="btn btn-quiet" type="button" id="again">再报一个人</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <div class="details">
+    <section class="block" aria-labelledby="talk">
+      <h2 id="talk">这次聊什么</h2>
+      <p class="prose">三个问题不是作业，挑一个你愿意答的说。答不上来也没关系，听听别人怎么说。</p>
+      <ol class="ask">
+        <li>一个十二岁的男孩决定这辈子不下树。书里给他的理由，你觉得够吗？</li>
+        <li>他的父亲、母亲和姐姐各自怎么应对这件事。你更能理解谁？</li>
+        <li>结尾他跟着热气球飘走。这个结局对这本书来说是收束，还是脱身？</li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="run">
+      <h2 id="run">两个小时怎么过</h2>
+      <ol class="run">
+        <li>
+          <span class="when">19:00</span>
+          <span class="what"><strong>开场。</strong>林岚讲十分钟：这本书 1957 年出版，卡尔维诺自己怎么评价它。</span>
+        </li>
+        <li>
+          <span class="when">19:10</span>
+          <span class="what"><strong>轮流说。</strong>每人两分钟，读一段自己划线的句子。没划线，就说没划线，也行。</span>
+        </li>
+        <li>
+          <span class="when">20:20</span>
+          <span class="what"><strong>自由聊。</strong>想继续坐着的人可以坐到 21:00 关店。</span>
+        </li>
+      </ol>
+      <p class="prep">书提前读完最好；没读完也能来，只是聊到细节时会跟不上。店里有二十本，会员八折。</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="page foot-inner">
+    <p class="foot-brand">页边书店</p>
+    <div>
+      <p>越秀区 惠吉西二坊 7 号 二楼 · 12:00–21:00，周一关店</p>
+      <p>电话 <span class="num">020-8730 2145</span> · 微信 yebianshudian</p>
+      <p>读书会每两周一期，当月书目写在门口的黑板上。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var picker = document.getElementById('picker');
+    var form = document.getElementById('signup-form');
+    var nameInput = document.getElementById('f-name');
+    var phoneInput = document.getElementById('f-phone');
+    var errorBox = document.getElementById('form-error');
+    var doneBox = document.getElementById('done');
+    var doneTitle = document.getElementById('done-title');
+    var doneNote = document.getElementById('done-note');
+    var again = document.getElementById('again');
+
+    function fail(message, field) {
+      errorBox.hidden = false;
+      errorBox.textContent = message;
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      field.select();
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      errorBox.hidden = true;
+      errorBox.textContent = '';
+      nameInput.removeAttribute('aria-invalid');
+      phoneInput.removeAttribute('aria-invalid');
+
+      var name = nameInput.value.trim();
+      if (!name) {
+        fail('姓名还没填。写个称呼就行，比如「老周」。', nameInput);
+        return;
+      }
+
+      var typedPhone = phoneInput.value.trim();
+      var digits = typedPhone.replace(/[\s-]/g, '');
+      if (!digits) {
+        fail('手机号还没填。写 11 位，活动前一天才收得到提醒。', phoneInput);
+        return;
+      }
+      if (digits.length !== 11) {
+        fail('「' + typedPhone + '」是 ' + digits.length + ' 位，手机号要 11 位。', phoneInput);
+        return;
+      }
+      if (digits.charAt(0) !== '1') {
+        fail('「' + typedPhone + '」不是以 1 开头，检查一下有没有写错。', phoneInput);
+        return;
+      }
+
+      doneNote.textContent =
+        '确认短信会发到 ' + digits.slice(0, 3) + ' **** ' + digits.slice(-4) +
+        '。来不了就回那条短信。';
+      picker.hidden = true;
+      doneBox.hidden = false;
+      doneTitle.focus();
+    });
+
+    again.addEventListener('click', function () {
+      form.reset();
+      picker.hidden = false;
+      doneBox.hidden = true;
+      nameInput.focus();
+    });
+  })();
+</script>
+
+</body>
+</html>

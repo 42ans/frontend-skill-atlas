@@ -1,0 +1,11 @@
+{
+  "id": "motion",
+  "title": "动效",
+  "status": "thin",
+  "skill": "motion-design",
+  "domains": [
+    "motion"
+  ],
+  "summary": "过渡、缓动、时长、加载反馈、减弱动效。",
+  "order": 7
+}

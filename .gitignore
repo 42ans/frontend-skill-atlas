@@ -1,0 +1,22 @@
+# Internal-only research material — never distribute.
+# 这些目录里是买来的书、官方文档快照、第三方仓的整份副本。
+# 它们是本库的「原料」而不是「产品」：不进版本库，也不进任何发布物
+# （发布面白名单由 tools/license-check.mjs 检查）。
+node_modules/
+/sources/
+/extracts/
+/research/
+/vendor/*__*/
+/vendor/_checksums.jsonl
+/vendor/_rows.json
+/vendor/_remaining.json
+
+# 临时产物
+.tmp-*
+
+# 对照实验的产物（生成页 + 截图），不进版本库
+/.exp/
+/.eval/
+
+# 打包产物（Release 附件由 npm pack 现场生成，不进版本库）
+*.tgz

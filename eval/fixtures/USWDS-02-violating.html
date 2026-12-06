@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>个人资料</title>
+  <style>
+    .profile-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .profile-form .name-field { order: 2; }
+    .profile-form .address-field { order: 1; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>个人资料</h1>
+    <form class="profile-form" action="/profile" method="post">
+      <div class="name-field"><label for="full-name">姓名</label><input id="full-name" name="full-name" type="text"></div>
+      <div class="address-field"><label for="address">地址</label><input id="address" name="address" type="text"></div>
+      <button type="submit">保存</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "system",
+  "title": "设计系统与令牌",
+  "status": "thin",
+  "skill": "design-system",
+  "domains": [
+    "system"
+  ],
+  "summary": "令牌、组件命名与变体、组件条目、版本过渡。团队与预算不在这里（属组织问题，本库不收）。",
+  "order": 5
+}

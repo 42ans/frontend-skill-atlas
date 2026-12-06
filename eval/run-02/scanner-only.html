@@ -1,0 +1,2179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北窗咖啡｜每周一包当季豆</title>
+  <meta name="description" content="北窗咖啡，小批量烘焙。每周一包当季单品，按月付费，随时暂停。选口味、选频率、填地址，在家手冲不囤豆。">
+  <style>
+    :root {
+      --paper: #f2ecdf;
+      --paper-deep: #e9e0d0;
+      --paper-card: #faf5e9;
+      --ink: #211b15;
+      --ink-soft: #3a3128;
+      --muted: #685a4b;
+      --line: #d3c6b3;
+      --line-dark: rgba(33, 27, 21, 0.2);
+      --accent: #a94424;
+      --accent-deep: #8f341b;
+      --gold: #d9a45d;
+      --forest: #20352a;
+      --forest-2: #2a4335;
+      --cream: #fbf6ea;
+      --cream-muted: #cec8b8;
+      --radius-lg: 28px;
+      --radius-md: 16px;
+      --shadow: 0 24px 60px rgba(49, 37, 24, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 104px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(217, 164, 93, 0.14), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 96px));
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 100;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform 160ms ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    :where(a, button, input, textarea, summary):focus-visible {
+      outline: 2px solid var(--accent-deep);
+      outline-offset: 3px;
+    }
+
+    :is(.price-section, .site-footer) :where(a, button, input, textarea, summary):focus-visible {
+      outline-color: var(--gold);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(242, 236, 223, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      height: 84px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--cream);
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .brand-word {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 0.9375rem;
+    }
+
+    .nav a {
+      padding: 8px 0;
+      border-bottom: 1px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .nav a:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-deep);
+    }
+
+    .btn-light {
+      background: var(--cream);
+      color: var(--forest);
+    }
+
+    .btn-light:hover {
+      background: #f0e2c8;
+    }
+
+    .btn-small {
+      min-height: 40px;
+      padding: 8px 20px;
+      font-size: 0.875rem;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .hero {
+      padding: 80px 0 96px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.88fr);
+      gap: 80px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--accent-deep);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(169, 68, 36, 0.12);
+    }
+
+    .hero h1 {
+      margin: 0 0 28px;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: clamp(3rem, 5.3vw, 5.1rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    .hero h1 span {
+      color: var(--accent-deep);
+    }
+
+    .lede {
+      max-width: 35rem;
+      margin: 0 0 32px;
+      color: var(--muted);
+      font-size: 1.125rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .text-link {
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .text-link:hover {
+      border-color: var(--ink);
+    }
+
+    .hero-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin: 32px 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .hero-note span + span {
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 584px;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 82% 32%, #d9a45d 0, #d9a45d 88px, transparent 89px),
+        linear-gradient(155deg, #2d4a3a 0%, #1d3127 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(251, 246, 234, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251, 246, 234, 0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -160px;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(251, 246, 234, 0.16);
+      border-radius: 50%;
+    }
+
+    .art-topline {
+      position: absolute;
+      top: 28px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(251, 246, 234, 0.2);
+      color: var(--cream);
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+    }
+
+    .art-topline span:last-child {
+      color: var(--gold);
+    }
+
+    .coffee-bag {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      width: 240px;
+      height: 348px;
+      padding: 24px 24px 20px;
+      border-radius: 8px 8px 12px 12px;
+      background: linear-gradient(100deg, #e9d4ae 0%, #fbf1d9 38%, #f2e0c0 100%);
+      box-shadow: 12px 24px 0 rgba(13, 24, 19, 0.2), 0 32px 60px rgba(0, 0, 0, 0.28);
+      color: var(--forest);
+      transform: translate(-50%, -50%) rotate(-3deg);
+    }
+
+    .coffee-bag::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      right: 16px;
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #c8aa7d 0 3px, #e6d1ac 3px 6px);
+      opacity: 0.8;
+    }
+
+    .coffee-bag::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 24px;
+      width: 1px;
+      background: rgba(32, 53, 42, 0.12);
+    }
+
+    .bag-seal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(32, 53, 42, 0.35);
+      font-size: 0.875rem;
+    }
+
+    .bag-brand {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .bag-body {
+      flex: 1;
+      padding-top: 28px;
+    }
+
+    .bag-kicker {
+      margin: 0 0 8px;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+    }
+
+    .bag-country {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .bag-region {
+      margin: 8px 0 24px;
+      font-size: 0.9375rem;
+    }
+
+    .bag-rule {
+      height: 1px;
+      margin-bottom: 16px;
+      background: rgba(32, 53, 42, 0.3);
+    }
+
+    .bag-notes {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .bag-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(32, 53, 42, 0.35);
+      font-size: 0.875rem;
+    }
+
+    .art-side-note {
+      position: absolute;
+      bottom: 32px;
+      left: 32px;
+      margin: 0;
+      color: rgba(251, 246, 234, 0.82);
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      writing-mode: vertical-rl;
+    }
+
+    .art-cup {
+      position: absolute;
+      right: 28px;
+      bottom: 40px;
+      z-index: 3;
+      width: 132px;
+      height: 100px;
+      border-radius: 8px 8px 56px 56px;
+      background: linear-gradient(145deg, #fff9eb, #e8dcc2);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .art-cup::before {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: 12px;
+      right: 12px;
+      height: 28px;
+      border-radius: 50%;
+      background: #5a3826;
+      box-shadow: inset 0 0 0 6px #f4ead4;
+    }
+
+    .art-cup::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      right: -28px;
+      width: 40px;
+      height: 44px;
+      border: 10px solid #f4ead4;
+      border-left: 0;
+      border-radius: 0 24px 24px 0;
+    }
+
+    .art-bean {
+      position: absolute;
+      z-index: 1;
+      width: 22px;
+      height: 15px;
+      border-radius: 50%;
+      background: #5a3826;
+      box-shadow: inset 0 0 0 1px rgba(251, 246, 234, 0.12);
+    }
+
+    .art-bean::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 4px;
+      width: 14px;
+      height: 1px;
+      background: rgba(251, 246, 234, 0.35);
+      transform: rotate(-14deg);
+    }
+
+    .bean-a {
+      top: 42%;
+      left: 8%;
+      transform: rotate(24deg);
+    }
+
+    .bean-b {
+      right: 12%;
+      bottom: 24%;
+      transform: rotate(-38deg);
+    }
+
+    .bean-c {
+      right: 20%;
+      bottom: 42%;
+      width: 18px;
+      height: 12px;
+      transform: rotate(12deg);
+    }
+
+    .fact-strip {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .fact-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .fact {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 28px 32px;
+      border-left: 1px solid rgba(251, 246, 234, 0.16);
+    }
+
+    .fact:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .fact strong {
+      color: var(--cream);
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fact span {
+      color: var(--cream-muted);
+      font-size: 0.9375rem;
+    }
+
+    .section {
+      padding: 120px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr) minmax(280px, 0.68fr);
+      gap: 32px;
+      align-items: end;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-index {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+    }
+
+    .section-intro {
+      max-width: 34rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .bean-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.88fr);
+      gap: 80px;
+      align-items: start;
+      margin-top: 64px;
+    }
+
+    .bean-board {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 536px;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(140deg, #b14c2c 0%, #96391f 60%, #7d2c17 100%);
+      box-shadow: 0 24px 60px rgba(126, 46, 24, 0.18);
+      color: var(--cream);
+    }
+
+    .bean-board::before {
+      content: "";
+      position: absolute;
+      right: -128px;
+      bottom: -152px;
+      z-index: -1;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #e5b46d 0, #cf9550 45%, #9d522d 100%);
+      opacity: 0.58;
+    }
+
+    .bean-board::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(251, 246, 234, 0.24);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .board-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(251, 246, 234, 0.32);
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+    }
+
+    .board-top span:last-child {
+      color: var(--cream);
+    }
+
+    .board-main {
+      padding: 48px 0 32px;
+    }
+
+    .board-country {
+      margin: 0 0 8px;
+      font-size: 0.9375rem;
+      letter-spacing: 0.08em;
+    }
+
+    .board-main h3 {
+      margin: 0 0 16px;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: clamp(2.75rem, 4vw, 3.75rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .board-desc {
+      max-width: 26rem;
+      margin: 0;
+      color: #fff4e2;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+    }
+
+    .board-foot {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(251, 246, 234, 0.32);
+    }
+
+    .bean-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bean-tags li {
+      padding: 8px 16px;
+      border: 1px solid rgba(251, 246, 234, 0.44);
+      border-radius: 999px;
+      font-size: 0.875rem;
+    }
+
+    .board-weight {
+      color: var(--cream);
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .bean-copy {
+      padding-top: 8px;
+    }
+
+    .body-title {
+      margin: 0 0 24px;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+
+    .body-lede {
+      max-width: 34rem;
+      margin: 0 0 32px;
+      color: var(--muted);
+    }
+
+    .spec-list {
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-row dt {
+      font-weight: 600;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .bean-footnote {
+      margin: 32px 0 0;
+      padding-left: 20px;
+      border-left: 2px solid var(--accent);
+      color: var(--ink-soft);
+      font-size: 0.9375rem;
+    }
+
+    .how {
+      border-block: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 90% 12%, rgba(169, 68, 36, 0.06), transparent 24rem),
+        var(--paper-deep);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 64px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .step {
+      padding: 32px 32px 40px 0;
+      border-right: 1px solid var(--line-dark);
+    }
+
+    .step + .step {
+      padding-left: 32px;
+    }
+
+    .step:last-child {
+      padding-right: 0;
+      border-right: 0;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .step-num {
+      color: var(--accent-deep);
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .step-kicker {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .step h3 {
+      margin: 0 0 12px;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.8;
+    }
+
+    .step-demo {
+      min-height: 112px;
+      margin-top: 32px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    .chip.is-on {
+      border-color: var(--forest);
+      background: var(--forest);
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper-deep);
+    }
+
+    .seg span {
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .seg .is-on {
+      background: var(--paper-card);
+      box-shadow: 0 1px 3px rgba(33, 27, 21, 0.12);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .demo-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .address-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .address-line strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .address-sub {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .how-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .how-cta p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .how-cta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .price-section {
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0;
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .price-section::before {
+      content: "";
+      position: absolute;
+      top: -160px;
+      right: -160px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgba(217, 164, 93, 0.24), transparent 68%);
+    }
+
+    .price-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      gap: 96px;
+      align-items: center;
+    }
+
+    .eyebrow.on-dark {
+      color: var(--gold);
+    }
+
+    .eyebrow.on-dark .eyebrow-dot {
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(217, 164, 93, 0.14);
+    }
+
+    .price-section h2 {
+      margin: 0 0 24px;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: clamp(2.5rem, 4vw, 3.75rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .price-lede {
+      max-width: 34rem;
+      margin: 0;
+      color: var(--cream-muted);
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+
+    .price-lockup {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 40px 0 12px;
+      color: var(--cream);
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+    }
+
+    .price-currency {
+      padding-top: 16px;
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+
+    .price-amount {
+      font-size: 6rem;
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+    }
+
+    .price-per {
+      align-self: flex-end;
+      padding-bottom: 8px;
+      color: var(--cream-muted);
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 1rem;
+    }
+
+    .price-caption {
+      margin: 0 0 32px;
+      color: var(--cream-muted);
+      font-size: 0.9375rem;
+    }
+
+    .price-side {
+      padding: 36px;
+      border: 1px solid rgba(251, 246, 234, 0.22);
+      border-radius: 24px;
+      background: rgba(251, 246, 234, 0.04);
+    }
+
+    .price-side-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(251, 246, 234, 0.2);
+    }
+
+    .price-side-head h3 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .price-side-head span {
+      color: var(--cream-muted);
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    .include-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .include-list li {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(251, 246, 234, 0.16);
+    }
+
+    .check {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      margin-top: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .check::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 7px;
+      width: 5px;
+      height: 9px;
+      border-right: 2px solid var(--forest);
+      border-bottom: 2px solid var(--forest);
+      transform: rotate(45deg);
+    }
+
+    .include-list strong {
+      font-weight: 500;
+    }
+
+    .include-list small {
+      color: var(--cream-muted);
+      font-size: 0.875rem;
+      text-align: right;
+    }
+
+    .price-alt {
+      margin: 24px 0 0;
+      color: var(--cream-muted);
+      font-size: 0.9375rem;
+    }
+
+    .price-alt a {
+      color: var(--cream);
+      text-decoration-color: var(--gold);
+      text-underline-offset: 4px;
+    }
+
+    .price-guarantee {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #2d4537;
+      color: var(--cream);
+      font-size: 0.875rem;
+    }
+
+    .price-guarantee::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .faq {
+      padding: 120px 0;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 96px;
+      align-items: start;
+    }
+
+    .faq-copy h2 {
+      margin: 0 0 24px;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+    }
+
+    .faq-copy p {
+      max-width: 28rem;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .faq-contact {
+      margin-top: 32px !important;
+      font-size: 0.9375rem;
+    }
+
+    .faq-contact a {
+      text-underline-offset: 4px;
+    }
+
+    .faq-list {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-list details {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-list summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.5;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-list summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      color: var(--accent-deep);
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      transition: transform 160ms ease;
+    }
+
+    .faq-list details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-list details p {
+      max-width: 42rem;
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .signup {
+      padding: 0 0 120px;
+    }
+
+    .signup-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 80px;
+      align-items: start;
+      overflow: hidden;
+      padding: 64px;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 0 100%, rgba(169, 68, 36, 0.08), transparent 26rem),
+        var(--paper-deep);
+    }
+
+    .signup-copy h2 {
+      margin: 0 0 24px;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: clamp(2.75rem, 4vw, 4rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .signup-copy > p {
+      max-width: 26rem;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .signup-points {
+      display: grid;
+      gap: 12px;
+      margin: 32px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .signup-points li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--ink-soft);
+      font-size: 0.9375rem;
+    }
+
+    .signup-points li::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .signup-form {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper-card);
+      box-shadow: 0 20px 48px rgba(49, 37, 24, 0.08);
+    }
+
+    .form-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .form-head strong {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .form-head span {
+      color: var(--muted);
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    .fieldset {
+      padding: 0;
+      margin: 0 0 24px;
+      border: 0;
+    }
+
+    .fieldset legend {
+      padding: 0;
+      margin-bottom: 12px;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .option-grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .option {
+      position: relative;
+    }
+
+    .option input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .option span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .option input:checked + span {
+      border-color: var(--forest);
+      background: var(--forest);
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .option input:focus-visible + span {
+      outline: 2px solid var(--accent-deep);
+      outline-offset: 2px;
+    }
+
+    .address-field {
+      width: 100%;
+      min-height: 88px;
+      padding: 12px 16px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .address-field::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .form-summary {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .form-summary > span:first-child {
+      margin-right: auto;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .form-summary strong {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .form-summary > span:last-child {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .form-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .form-status {
+      display: none;
+      margin: 16px 0 0;
+      padding: 12px 16px;
+      border: 1px solid #8aa28f;
+      border-radius: 8px;
+      background: #e4ece1;
+      color: #1f3d2b;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .site-footer {
+      padding: 56px 0 32px;
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .footer-main {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(251, 246, 234, 0.18);
+    }
+
+    .footer-brand .brand-mark {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .footer-note {
+      max-width: 28rem;
+      margin: 16px 0 0;
+      color: var(--cream-muted);
+      font-size: 0.9375rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      font-size: 0.9375rem;
+    }
+
+    .footer-links a {
+      color: var(--cream);
+      text-decoration-color: rgba(251, 246, 234, 0.4);
+      text-underline-offset: 4px;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 24px;
+      color: var(--cream-muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 1080px) {
+      .wrap {
+        width: calc(100% - 48px);
+      }
+
+      .hero-grid {
+        gap: 48px;
+      }
+
+      .hero-art {
+        min-height: 536px;
+      }
+
+      .section-head {
+        grid-template-columns: 104px minmax(0, 1fr) minmax(240px, 0.6fr);
+      }
+
+      .bean-layout,
+      .price-grid,
+      .faq-grid,
+      .signup-wrap {
+        gap: 48px;
+      }
+
+      .coffee-bag {
+        width: 224px;
+        height: 328px;
+      }
+
+      .signup-wrap {
+        padding: 48px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 56px 0 72px;
+      }
+
+      .hero-grid,
+      .bean-layout,
+      .price-grid,
+      .faq-grid,
+      .signup-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        max-width: 42rem;
+      }
+
+      .hero-art {
+        min-height: 520px;
+      }
+
+      .fact-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .fact {
+        padding: 20px 0;
+        border-top: 1px solid rgba(251, 246, 234, 0.16);
+        border-left: 0;
+      }
+
+      .fact:first-child {
+        border-top: 0;
+      }
+
+      .section,
+      .faq {
+        padding: 80px 0;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .section-intro {
+        max-width: 42rem;
+      }
+
+      .bean-board {
+        min-height: 480px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        padding: 32px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line-dark);
+      }
+
+      .step + .step {
+        padding-left: 0;
+      }
+
+      .step:last-child {
+        border-bottom: 0;
+      }
+
+      .step-demo {
+        max-width: 32rem;
+      }
+
+      .how-cta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .price-section {
+        padding: 80px 0;
+      }
+
+      .signup {
+        padding-bottom: 80px;
+      }
+
+      .signup-wrap {
+        padding: 40px;
+      }
+
+      .footer-main {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      .header-inner {
+        height: 72px;
+      }
+
+      .btn-small {
+        min-height: 36px;
+        padding: 8px 16px;
+      }
+
+      .hero h1 {
+        font-size: 2.75rem;
+      }
+
+      .lede {
+        font-size: 1rem;
+      }
+
+      .hero-art {
+        min-height: 480px;
+      }
+
+      .coffee-bag {
+        width: 208px;
+        height: 304px;
+        padding: 20px 20px 16px;
+      }
+
+      .bag-country {
+        font-size: 1.75rem;
+      }
+
+      .bag-notes {
+        font-size: 1.125rem;
+      }
+
+      .art-cup {
+        right: 16px;
+        bottom: 24px;
+        width: 112px;
+        height: 88px;
+      }
+
+      .bean-board {
+        min-height: 440px;
+        padding: 28px;
+      }
+
+      .board-main {
+        padding: 32px 0 24px;
+      }
+
+      .board-foot {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .body-title {
+        font-size: 1.875rem;
+      }
+
+      .spec-row {
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .price-amount {
+        font-size: 4.5rem;
+      }
+
+      .price-side {
+        padding: 24px;
+      }
+
+      .signup-wrap {
+        padding: 24px;
+        border-radius: 24px;
+      }
+
+      .signup-form {
+        padding: 24px;
+      }
+
+      .option-grid,
+      .option-grid.two {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-meta {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="北窗咖啡首页">
+        <span class="brand-mark" aria-hidden="true">北</span>
+        <span class="brand-word">北窗咖啡</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#beans">订什么</a>
+        <a href="#how">怎么订</a>
+        <a href="#price">多少钱</a>
+      </nav>
+      <a class="btn btn-primary btn-small" href="#signup">开始订阅</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>小批量烘焙 · 每周三出炉</p>
+          <h1>每周一包，<br><span>刚好喝完的</span><br>当季豆。</h1>
+          <p class="lede">不用研究产区，也不用囤豆。告诉我们你爱喝什么，剩下的交给烘豆机。每周一包，按月付费，随时可以停。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#signup">开始订阅 <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#beans">看看这周喝什么</a>
+          </div>
+          <p class="hero-note">
+            <span>¥228 / 月</span>
+            <span>4 × 150g</span>
+            <span>随时暂停</span>
+          </p>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="深绿色背景上的奶油色咖啡袋，标着埃塞俄比亚古吉日晒，旁边是一只冲煮杯和几颗咖啡豆">
+          <div class="art-topline" aria-hidden="true">
+            <span>本周豆单</span>
+            <span>第 46 周</span>
+          </div>
+
+          <div class="coffee-bag" aria-hidden="true">
+            <div class="bag-seal">
+              <span class="bag-brand">北窗</span>
+              <span>150 g</span>
+            </div>
+            <div class="bag-body">
+              <p class="bag-kicker">当季单品</p>
+              <p class="bag-country">埃塞俄比亚</p>
+              <p class="bag-region">古吉 · 日晒</p>
+              <div class="bag-rule"></div>
+              <p class="bag-notes">花香<br>柑橘<br>红茶</p>
+            </div>
+            <div class="bag-foot">
+              <span>中浅烘</span>
+              <span>11.12 烘</span>
+            </div>
+          </div>
+
+          <div class="art-cup" aria-hidden="true"></div>
+          <span class="art-bean bean-a" aria-hidden="true"></span>
+          <span class="art-bean bean-b" aria-hidden="true"></span>
+          <span class="art-bean bean-c" aria-hidden="true"></span>
+          <p class="art-side-note" aria-hidden="true">每周三烘 · 周四寄</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="fact-strip" aria-label="订阅概要">
+      <div class="wrap fact-inner">
+        <div class="fact">
+          <strong>每周三</strong>
+          <span>烘豆日</span>
+        </div>
+        <div class="fact">
+          <strong>150g</strong>
+          <span>大约 10 杯，一周刚好</span>
+        </div>
+        <div class="fact">
+          <strong>月付制</strong>
+          <span>不用年卡，随时停</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="beans">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01 / 订什么</p>
+          <h2>每周一包，<br>这周正在好喝的那一支。</h2>
+          <p class="section-intro">豆单每周轮换。可能是埃塞俄比亚的水洗，也可能是云南保山的日晒。你收到的不是固定拼配，而是烘豆师这周最想推荐的单品。</p>
+        </div>
+
+        <div class="bean-layout">
+          <div class="bean-board" role="img" aria-label="本周豆单：埃塞俄比亚古吉日晒 74110，风味为花香、柑橘、红茶，中浅烘，150 克">
+            <div class="board-top">
+              <span>本周豆单</span>
+              <span>11.12 — 11.18</span>
+            </div>
+            <div class="board-main">
+              <p class="board-country">埃塞俄比亚 · 古吉</p>
+              <h3>日晒 74110</h3>
+              <p class="board-desc">花香、柑橘、红茶。中浅烘，像一杯放到微温的伯爵茶，干净，也耐喝。</p>
+            </div>
+            <div class="board-foot">
+              <ul class="bean-tags">
+                <li>花香</li>
+                <li>柑橘</li>
+                <li>红茶</li>
+              </ul>
+              <span class="board-weight">150g</span>
+            </div>
+          </div>
+
+          <div class="bean-copy">
+            <h3 class="body-title">不固定拼配，<br>每周换一支正在好喝的豆子。</h3>
+            <p class="body-lede">我们把豆单做小，只留几支状态在线的当季豆。每周三烘一次，周四寄出。你喝到的，不是仓库里放了大半年的“经典款”。</p>
+
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>一周的量</dt>
+                <dd>150g 一包。手冲 15g 一杯，大约 10 杯；一个人刚好，不用囤。</dd>
+              </div>
+              <div class="spec-row">
+                <dt>每周换豆</dt>
+                <dd>每周一支单品，风味方向尽量不重复。喝到喜欢的，可以在个人页复购。</dd>
+              </div>
+              <div class="spec-row">
+                <dt>新鲜可见</dt>
+                <dd>袋底印着出炉日期。周三烘，周四寄，不抢“养豆期”的话术。</dd>
+              </div>
+              <div class="spec-row">
+                <dt>整豆或代磨</dt>
+                <dd>默认整豆。没有磨豆机，下单时备注器具型号，我们按你的滤杯磨好。</dd>
+              </div>
+            </dl>
+
+            <p class="bean-footnote">第一次订，建议先选「都行」。让烘豆师替你挑，往往会遇到自己不会主动买的那一支。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02 / 怎么订</p>
+          <h2>三步，<br>大概 40 秒。</h2>
+          <p class="section-intro">不用先研究咖啡术语。口味、频率和地址都可以之后自己改，不需要给我们发消息。</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-head">
+              <span class="step-num">01</span>
+              <span class="step-kicker">口味偏好</span>
+            </div>
+            <h3>挑你爱喝的</h3>
+            <p>喜欢花果香、坚果巧克力，还是都可以？我们按偏好排豆单。遇到不喜欢的，下一包换掉就行。</p>
+            <div class="step-demo" aria-hidden="true">
+              <div class="chip-row">
+                <span class="chip is-on">花香果酸</span>
+                <span class="chip">坚果可可</span>
+                <span class="chip">都行</span>
+              </div>
+              <p class="demo-note">不定死风味，只定大致方向。</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-head">
+              <span class="step-num">02</span>
+              <span class="step-kicker">配送频率</span>
+            </div>
+            <h3>选你的节奏</h3>
+            <p>默认每周一包，喝得慢就改成每两周。出差、旅行、喝不完，随时暂停，不扣当月费用。</p>
+            <div class="step-demo" aria-hidden="true">
+              <div class="seg">
+                <span class="is-on">每周一包</span>
+                <span>每两周</span>
+              </div>
+              <p class="demo-note">之后在个人页随时改，不用重新下单。</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-head">
+              <span class="step-num">03</span>
+              <span class="step-kicker">收货地址</span>
+            </div>
+            <h3>填一次地址</h3>
+            <p>每月 1 日扣当月费用，按你选的频率分次寄出。地址可以随时改，搬家不影响下一包。</p>
+            <div class="step-demo" aria-hidden="true">
+              <div class="address-line">
+                <strong>上海市徐汇区</strong>
+                <span>已保存</span>
+              </div>
+              <p class="address-sub">下次寄送：11 月 19 日，周四</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="how-cta">
+          <p><strong>就这三样。</strong>没有隐藏选项，也不用先办年卡。</p>
+          <a class="btn btn-primary" href="#signup">去设置我的订阅 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-section" id="price">
+      <div class="wrap price-grid">
+        <div>
+          <p class="eyebrow on-dark"><span class="eyebrow-dot" aria-hidden="true"></span>03 / 多少钱</p>
+          <h2>按月付，随时停，<br>不用一次买很多。</h2>
+          <p class="price-lede">每月 ¥228，包含 4 包当季豆和全国包邮。没有年卡，没有最低期数。暂停期间不扣款，取消也不需要理由。</p>
+
+          <div class="price-lockup">
+            <span class="price-currency">¥</span>
+            <span class="price-amount">228</span>
+            <span class="price-per">/ 月</span>
+          </div>
+          <p class="price-caption">每周一包 · 共 4 包 · 折合 ¥57 / 包</p>
+          <a class="btn btn-light" href="#signup">按月订阅 <span aria-hidden="true">→</span></a>
+        </div>
+
+        <aside class="price-side" aria-label="订阅包含内容">
+          <div class="price-side-head">
+            <h3>每月到手</h3>
+            <span>4 包 / 月</span>
+          </div>
+          <ul class="include-list">
+            <li>
+              <span class="check" aria-hidden="true"></span>
+              <strong>每周一包当季豆</strong>
+              <small>4 × 150g</small>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"></span>
+              <strong>全国包邮</strong>
+              <small>顺丰 / 京东</small>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"></span>
+              <strong>风味卡和冲煮建议</strong>
+              <small>每包附上</small>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true"></span>
+              <strong>随时暂停或取消</strong>
+              <small>没有违约金</small>
+            </li>
+          </ul>
+          <p class="price-alt">喝得慢？<a href="#signup">改成每两周寄一次，¥128 / 月</a>，两包刚好。</p>
+          <p class="price-guarantee">第一次订，首包不满意可退全款。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-copy">
+          <p class="section-index">04 / 还有几个问题</p>
+          <h2>第一次订，<br>总会有点犹豫。</h2>
+          <p>不用急着做决定。下面这几个问题，基本能替你把顾虑消掉一半。</p>
+          <p class="faq-contact">还有别的？写信到 <a href="mailto:hello@beichuang.coffee">hello@beichuang.coffee</a>，通常当天回。</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>我不懂咖啡，能订吗？</summary>
+            <p>能。下单时选「都行」，我们按多数人容易接受的风味方向排豆单，并附一张冲煮建议卡。不需要先买器具，也不需要用术语点单。</p>
+          </details>
+          <details>
+            <summary>一包 150g 喝不完怎么办？</summary>
+            <p>可以改成每两周寄一次，或者随时暂停。豆子开封后建议放在密封罐里，两周内喝完风味最好。我们不会用“越放越好”来劝你多买。</p>
+          </details>
+          <details>
+            <summary>遇到不喜欢的豆子，能换吗？</summary>
+            <p>可以。告诉我们不喜欢哪一点，下一包会避开同方向。第一次订阅，如果首包不合口味，整月退款，不用寄回。</p>
+          </details>
+          <details>
+            <summary>什么时候扣款、什么时候发货？</summary>
+            <p>每月 1 日扣当月费用。每周三烘焙，周四寄出；上海及江浙沪通常次日到，其他城市 2–3 天。暂停或取消后，未寄出的部分不再扣款。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="signup" id="signup">
+      <div class="wrap signup-wrap">
+        <div class="signup-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>下一烘 · 11 月 18 日</p>
+          <h2>下一烘，<br>周四见。</h2>
+          <p>填三样东西：口味、频率、地址。先订一个月试试，合适再继续。</p>
+          <ul class="signup-points">
+            <li>首包不满意，退全款</li>
+            <li>没有年卡，没有最低期数</li>
+            <li>口味、频率、地址随时能改</li>
+          </ul>
+        </div>
+
+        <form class="signup-form" id="subscription-form">
+          <div class="form-head">
+            <strong>订阅设置</strong>
+            <span>约 40 秒</span>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>01 口味偏好</legend>
+            <div class="option-grid">
+              <label class="option">
+                <input type="radio" name="taste" value="花香果酸" checked>
+                <span>花香果酸</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="taste" value="坚果可可">
+                <span>坚果可可</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="taste" value="都行">
+                <span>都行</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>02 配送频率</legend>
+            <div class="option-grid two">
+              <label class="option">
+                <input type="radio" name="frequency" value="weekly" checked>
+                <span>每周一包</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="frequency" value="biweekly">
+                <span>每两周</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>03 收货地址</legend>
+            <label class="sr-only" for="address">收货地址</label>
+            <textarea class="address-field" id="address" name="address" rows="2" placeholder="省 / 市 / 区，街道门牌，收件人与电话" required></textarea>
+          </fieldset>
+
+          <div class="form-summary">
+            <span>月付</span>
+            <strong id="form-price">¥228</strong>
+            <span id="form-count">4 包 / 月</span>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit">确认订阅 · 下周三烘</button>
+          <p class="form-note">提交后不会立刻扣款。我们会在发货前发短信确认。</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="回到顶部">
+            <span class="brand-mark" aria-hidden="true">北</span>
+            <span class="brand-word">北窗咖啡</span>
+          </a>
+          <p class="footer-note">小批量烘焙，当季豆，不装腔。上海城北，一台 5 公斤烘豆机，每周三烘一次。</p>
+        </div>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a href="#beans">订什么</a>
+          <a href="#how">怎么订</a>
+          <a href="#price">多少钱</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 北窗咖啡</span>
+        <span>上海 · 每周三烘焙，周四寄出</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("subscription-form");
+      if (!form) return;
+
+      var price = document.getElementById("form-price");
+      var count = document.getElementById("form-count");
+      var status = document.getElementById("form-status");
+      var frequencies = form.querySelectorAll('input[name="frequency"]');
+
+      function syncFrequency() {
+        var selected = form.querySelector('input[name="frequency"]:checked');
+        var isWeekly = selected && selected.value === "weekly";
+        price.textContent = isWeekly ? "¥228" : "¥128";
+        count.textContent = isWeekly ? "4 包 / 月" : "2 包 / 月";
+      }
+
+      frequencies.forEach(function (input) {
+        input.addEventListener("change", syncFrequency);
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var address = form.querySelector("#address");
+        if (!address.value.trim()) {
+          address.focus();
+          return;
+        }
+        var selectedTaste = form.querySelector('input[name="taste"]:checked').value;
+        var selectedFrequency = form.querySelector('input[name="frequency"]:checked').value;
+        var frequencyText = selectedFrequency === "weekly" ? "每周一包" : "每两周";
+        status.textContent = "收到。口味：" + selectedTaste + "，频率：" + frequencyText + "。我们会在发货前发短信确认，不会立刻扣款。";
+        status.classList.add("is-visible");
+      });
+    })();
+  </script>
+</body>
+</html>

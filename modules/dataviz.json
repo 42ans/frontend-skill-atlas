@@ -1,0 +1,11 @@
+{
+  "id": "dataviz",
+  "title": "数据可视化",
+  "status": "ready",
+  "skill": "dataviz",
+  "domains": [
+    "dataviz"
+  ],
+  "summary": "图表选型、坐标轴、图例、标注、数据墨水比。",
+  "order": 4
+}

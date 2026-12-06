@@ -1,0 +1,77 @@
+{
+  "name": "dsh-skill-frontend-atlas",
+  "version": "0.8.0",
+  "description": "前端界面技能库：729 条可溯源的知识，建议出自专业书与官方规范，约束另含业界公开的规则集，按 9 个模块装成技能，外加 brief / lookup / check 三个工具和一个设置页。",
+  "icon": "./icon.svg",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "42ANS Workshop",
+  "homepage": "https://www.42ans.com/fsal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/42ans/frontend-skill-atlas.git",
+    "directory": "plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/42ans/frontend-skill-atlas/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "skills/",
+    "references/",
+    "scripts/scan.mjs",
+    "locale/",
+    "assets/brand/",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "LICENSE-CONTENT",
+    "LICENSE.md",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-skill",
+    "design",
+    "frontend",
+    "accessibility",
+    "typography"
+  ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-skill": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1 <0.3.0-0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "copy",
+  "title": "内容文案",
+  "status": "ready",
+  "skill": "copywriting",
+  "domains": [
+    "copy"
+  ],
+  "summary": "界面措辞、语气、错误信息、按钮文字、中文语病与去 AI 味。",
+  "order": 2
+}

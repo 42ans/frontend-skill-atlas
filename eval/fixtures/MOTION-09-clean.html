@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>过渡与动画都写了缓动</title>
+  <style>
+    .card { transition: transform .3s ease-out; }
+    .badge { animation: fade 240ms cubic-bezier(.4, 0, .2, 1); }
+    .card:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="card">悬停卡片</div>
+  <span class="badge">新</span>
+</body>
+</html>

@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山雀烘焙 · 每周一包当季豆</title>
+<style>
+  :root{
+    /* 灰阶 10 档 */
+    --paper: hsl(38 30% 96%);
+    --surface: hsl(40 45% 99%);
+    --wash: hsl(36 20% 93%);
+    --wash-2: hsl(34 16% 88%);
+    --line: hsl(32 14% 84%);
+    --ink: hsl(24 18% 13%);
+    --ink-2: hsl(27 9% 32%);
+    --ink-3: hsl(28 8% 40%);
+    /* 强调色阶 */
+    --accent: hsl(15 62% 36%);
+    --accent-strong: hsl(15 66% 29%);
+    --accent-wash: hsl(18 58% 94%);
+    /* 包装色 */
+    --kraft: hsl(34 24% 84%);
+    --kraft-2: hsl(32 20% 76%);
+    /* 间距尺度：全站 spacing 都从这里取，档距 ≥ 25% */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    /* 两级阴影：抬起、更抬起 */
+    --shadow-1: 0 1px 2px hsl(28 24% 14% / .06), 0 6px 16px hsl(28 24% 14% / .05), inset 0 1px 0 hsl(40 60% 99% / .8);
+    --shadow-2: 0 10px 24px hsl(28 26% 14% / .14), inset 0 1px 0 hsl(40 60% 98% / .7);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ -webkit-text-size-adjust: 100%; }
+
+  body{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+    accent-color: var(--accent);
+  }
+
+  .page{
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+
+  .skip{
+    position: absolute;
+    top: -48px;
+    left: 16px;
+    z-index: 10;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    text-decoration: none;
+    box-shadow: var(--shadow-1);
+  }
+  .skip:focus{ top: 16px; }
+
+  /* ---------- 页眉：只有品牌与一个跳转，不做导航 ---------- */
+  .top{ padding: var(--space-5) 0; }
+  .top-in{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand{
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .brand-name{
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .brand-note{
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: .04em;
+  }
+  .top-link{
+    font-size: 13px;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .top-link:hover{ color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- 两栏：左内容，右侧固定宽度的下单区 ---------- */
+  .cols{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 352px;
+    gap: var(--space-7);
+    padding: var(--space-5) 0 var(--space-8);
+    align-items: start;
+  }
+  .main-col{ min-width: 0; }
+
+  /* ---------- 这周寄什么 ---------- */
+  .eyebrow{
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: .06em;
+  }
+  .week-head{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .week-head-text{
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  h1{
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+  .origins{
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--ink-3);
+    letter-spacing: .01em;
+  }
+  .bean-meta{
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: .03em;
+  }
+
+  .week-body{ margin-top: 24px; }
+  .lead{
+    margin: 0;
+    max-width: 34em;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .notes{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .notes li{
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--wash);
+    color: var(--ink-2);
+    font-size: 12px;
+    letter-spacing: .02em;
+  }
+
+  .offer{
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 0;
+  }
+  .offer strong{
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .offer span{
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .offer-sub{
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--ink-3);
+    max-width: 40em;
+  }
+
+  /* ---------- 包装：没有图片，用色块与渐变搭一个袋子 ---------- */
+  .bag{
+    position: relative;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 176px;
+    height: 208px;
+    padding: 32px 16px 16px;
+    border-radius: 12px 12px 4px 4px;
+    background: linear-gradient(160deg, var(--kraft) 0%, var(--kraft-2) 100%);
+    box-shadow: var(--shadow-2);
+  }
+  .bag::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 12px;
+    border-radius: 12px 12px 0 0;
+    background: var(--kraft-2);
+    box-shadow: inset 0 1px 0 hsl(40 60% 98% / .5);
+  }
+  .bag::after{
+    content: "";
+    position: absolute;
+    top: 24px;
+    right: 16px;
+    left: 16px;
+    height: 1px;
+    background: hsl(30 20% 68% / .45);
+  }
+  .bag-label{
+    padding: 12px;
+    border-radius: 4px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px hsl(32 16% 88%);
+  }
+  .bag-latin{
+    display: block;
+    font-size: 12px;
+    letter-spacing: .16em;
+    color: var(--ink-3);
+  }
+  .bag-name{
+    display: block;
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .bag-meta{
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 区块 ---------- */
+  .block{ margin-top: var(--space-8); }
+  .block-title{
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .block-sub{
+    margin: 8px 0 0;
+    max-width: 36em;
+    font-size: 13px;
+    color: var(--ink-3);
+    line-height: 1.6;
+  }
+
+  /* 豆单：行间用 1px 内阴影分隔，不用边框 */
+  .sched{
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sched li{
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 56px;
+    gap: 24px;
+    align-items: baseline;
+    padding: 16px 0;
+  }
+  .sched li + li{ box-shadow: inset 0 1px 0 var(--line); }
+  .sched-when{
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: .03em;
+  }
+  .sched-name{
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .sched-region{
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: .01em;
+    color: var(--ink-3);
+  }
+  .sched-roast{
+    font-size: 12px;
+    letter-spacing: .02em;
+    text-align: right;
+    color: var(--ink-2);
+  }
+
+  /* 钱怎么算 */
+  .facts{ margin: 24px 0 0; }
+  .fact{
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 24px;
+    align-items: baseline;
+    padding: 16px 0;
+  }
+  .fact + .fact{ box-shadow: inset 0 1px 0 var(--line); }
+  .fact dt{
+    font-size: 13px;
+    color: var(--ink-2);
+    letter-spacing: .01em;
+  }
+  .fact dd{
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  /* ---------- 订阅设置 ---------- */
+  .panel{
+    padding: var(--space-5);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+  }
+  .panel:focus{ outline: none; }
+  .panel-title{
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .panel-sub{
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  form{ margin-top: 24px; }
+
+  .step{
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .step + .step{ margin-top: 24px; }
+  .step-title{
+    padding: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .step-n{
+    margin-right: 8px;
+    color: var(--accent-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .step-hint{
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  .opts{
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .opt{
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    cursor: pointer;
+    transition: background .15s ease, box-shadow .15s ease;
+  }
+  .opt:hover{ background: var(--wash); }
+  .opt input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .opt:has(input:checked){
+    background: var(--accent-wash);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .opt:has(input:focus-visible){ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .opt-body{
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .opt-title{
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .opt-desc{
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .tag{
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--wash-2);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .opt-check{
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--surface);
+    font-size: 13px;
+    line-height: 1;
+  }
+  .opt-check::after{
+    content: "✓";
+    opacity: 0;
+  }
+  .opt:has(input:checked) .opt-check{
+    background: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .opt:has(input:checked) .opt-check::after{ opacity: 1; }
+
+  /* 地址字段：凹陷件，上暗下亮 */
+  .fields{ margin-top: 12px; }
+  .field{
+    display: block;
+    min-width: 0;
+  }
+  .field + .field{ margin-top: 12px; }
+  .field-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .req{
+    font-size: 12px;
+    letter-spacing: .02em;
+    color: var(--ink-3);
+  }
+  .field input,
+  .field textarea{
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--wash);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    box-shadow: inset 0 1px 2px hsl(28 22% 15% / .08), inset 0 -1px 0 hsl(40 60% 99% / .9);
+  }
+  .field textarea{
+    min-height: 64px;
+    resize: vertical;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder{ color: var(--ink-3); }
+  .field input:focus,
+  .field textarea:focus{
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    background: var(--surface);
+  }
+  .field input[aria-invalid="true"],
+  .field textarea[aria-invalid="true"]{
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  /* 合计 */
+  .summary{
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    border-radius: 8px;
+    background: var(--wash);
+  }
+  .sum-row{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .sum-label{
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sum-amount{
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .sum-meta{
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .cta{
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--surface);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    box-shadow: 0 1px 2px hsl(20 40% 20% / .18), inset 0 1px 0 hsl(20 60% 70% / .35);
+    transition: background .15s ease;
+  }
+  .cta:hover{ background: var(--accent-strong); }
+  .cta:active{ transform: translateY(1px); }
+  .cta:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; }
+  .sum-fine{
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+  .form-msg{
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--accent-strong);
+  }
+  .form-msg:empty{ display: none; }
+
+  .foot{
+    margin: 0;
+    padding: 0 0 var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .foot a{
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .foot a:hover{ text-decoration: underline; text-underline-offset: 4px; }
+
+  a:focus-visible,
+  .top-link:focus-visible,
+  .foot a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- 窄屏：整页变单栏，标题降得比正文多 ---------- */
+  @media (max-width: 960px){
+    .cols{
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding: 16px 0 48px;
+    }
+    h1{ font-size: 32px; }
+    .lead{ font-size: 16px; }
+    .week-head{ gap: 24px; }
+    .bag{ width: 144px; height: 200px; padding: 24px 12px 12px; }
+    .block{ margin-top: 48px; }
+    .sched li,
+    .fact{
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+    .sched-roast{ text-align: left; }
+    .panel{ padding: 24px 16px; }
+  }
+
+  @media (max-width: 600px){
+    .page{ padding: 0 16px; }
+    .week-head{ display: block; }
+    .brand-note{ display: none; }
+    .bag{ display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#subscribe">跳到订阅设置</a>
+
+<header class="top">
+  <div class="page top-in">
+    <div class="brand">
+      <span class="brand-name">山雀烘焙</span>
+      <span class="brand-note">小批量 · 每周一炉</span>
+    </div>
+    <a class="top-link" href="#facts">订阅说明</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="cols">
+    <div class="main-col">
+
+      <!-- 这一屏的第一件事：这周寄什么、多少钱 -->
+      <section class="week" aria-labelledby="bean-title">
+        <p class="eyebrow">每周一包 · 11 月 16 日（周一）寄出</p>
+
+        <div class="week-head">
+          <div class="week-head-text">
+            <h1 id="bean-title">沃卡日晒</h1>
+            <p class="origins">埃塞俄比亚 · 古吉 · 日晒 · 200g</p>
+            <p class="bean-meta">烘焙 11.09 · 养豆 7 天 · 手冲 1:16</p>
+            <p class="offer">
+              <strong>每月 ¥118</strong>
+              <span>一周一包，运费已含</span>
+            </p>
+            <p class="offer-sub">按月付，随时停；停掉之后不再扣下个月的钱。</p>
+          </div>
+          <div class="bag" role="img" aria-label="山雀烘焙 200 克装沃卡日晒，烘焙日期 11 月 9 日">
+            <div class="bag-label">
+              <span class="bag-latin">SHANQUE</span>
+              <span class="bag-name">沃卡日晒</span>
+              <span class="bag-meta">烘焙 11.09<br>200 g · 浅烘</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-body">
+          <p class="lead">每周一包 200g 现烘豆，周一寄出，烘焙日期印在袋子上。这周这支是今年最后一锅沃卡：橙子酸、红茶尾，冲坏了也不难喝。</p>
+
+          <ul class="notes" aria-label="风味">
+            <li>柑橘</li>
+            <li>红茶</li>
+            <li>杏干</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 订的是什么：一个月的排期 -->
+      <section class="block" aria-labelledby="sched-title">
+        <h2 class="block-title" id="sched-title">这个月寄什么</h2>
+        <p class="block-sub">每周一包，产区随季节换；每周只烘 200 包，卖完就等下周一。第四包交给烘焙师，从当季剩下的豆里挑。</p>
+
+        <ol class="sched">
+          <li>
+            <span class="sched-when">第 1 包 · 11/16</span>
+            <span class="sched-name">沃卡日晒
+              <span class="sched-region">埃塞俄比亚 古吉 · 日晒</span>
+            </span>
+            <span class="sched-roast">浅烘</span>
+          </li>
+          <li>
+            <span class="sched-when">第 2 包 · 11/23</span>
+            <span class="sched-name">粉波旁水洗
+              <span class="sched-region">哥伦比亚 慧兰 · 水洗</span>
+            </span>
+            <span class="sched-roast">浅烘</span>
+          </li>
+          <li>
+            <span class="sched-when">第 3 包 · 11/30</span>
+            <span class="sched-name">保山厌氧
+              <span class="sched-region">云南 保山 · 厌氧日晒</span>
+            </span>
+            <span class="sched-roast">中烘</span>
+          </li>
+          <li>
+            <span class="sched-when">第 4 包 · 12/07</span>
+            <span class="sched-name">烘焙师挑
+              <span class="sched-region">不提前定，从当季剩下的豆里选</span>
+            </span>
+            <span class="sched-roast">看豆子</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 多少钱：算式、扣款日、怎么停 -->
+      <section class="block" id="facts" aria-labelledby="facts-title">
+        <h2 class="block-title" id="facts-title">钱怎么算</h2>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>每月 ¥118 含什么</dt>
+            <dd>4 包，每包 200g。运费、包装、烘焙都不另收。想改成两周一包，随时改，¥68 / 月。</dd>
+          </div>
+          <div class="fact">
+            <dt>什么时候扣钱</dt>
+            <dd>每月 1 号扣当月的钱。想跳过某一周，提前 48 小时在「我的订阅」点一下，那包顺延到下周。</dd>
+          </div>
+          <div class="fact">
+            <dt>怎么停</dt>
+            <dd>暂停或取消都在「我的订阅」里，点一下就好，下一包起停；已经扣掉的当月照常寄完。</dd>
+          </div>
+          <div class="fact">
+            <dt>第一包不合适</dt>
+            <dd>说一声，换一支或退这一包的钱，豆子不用寄回。</dd>
+          </div>
+        </dl>
+      </section>
+
+    </div>
+
+    <!-- 一条流程：先选口味，再选频率，再填地址，最后看到每月多少钱 -->
+    <aside class="panel" id="subscribe" tabindex="-1" aria-labelledby="panel-title">
+      <h2 class="panel-title" id="panel-title">订阅设置</h2>
+      <p class="panel-sub">三步，大约四十秒；之后随时能改。</p>
+
+      <form id="subscribe-form" novalidate>
+        <fieldset class="step">
+          <legend class="step-title"><span class="step-n">1</span>口味偏好</legend>
+          <p class="step-hint">不确定就选第三个，我们按当季豆来排。</p>
+          <div class="opts">
+            <label class="opt">
+              <input type="radio" name="taste" value="fruity" checked>
+              <span class="opt-body">
+                <span class="opt-title">偏果酸</span>
+                <span class="opt-desc">柑橘、莓果、花香，浅烘为主</span>
+              </span>
+              <span class="opt-check" aria-hidden="true"></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="taste" value="nutty">
+              <span class="opt-body">
+                <span class="opt-title">偏坚果可可</span>
+                <span class="opt-desc">焦糖、坚果、黑巧，中烘为主</span>
+              </span>
+              <span class="opt-check" aria-hidden="true"></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="taste" value="either">
+              <span class="opt-body">
+                <span class="opt-title">都行</span>
+                <span class="opt-desc">交给烘焙师，按当季豆排</span>
+              </span>
+              <span class="opt-check" aria-hidden="true"></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step-title"><span class="step-n">2</span>寄送频率</legend>
+          <p class="step-hint">喝得慢就选两周一包，随时能换回来。</p>
+          <div class="opts">
+            <label class="opt">
+              <input type="radio" name="frequency" value="weekly" checked>
+              <span class="opt-body">
+                <span class="opt-title">每周一包<span class="tag">多数人选</span></span>
+                <span class="opt-desc">每月 4 包 · ¥118 / 月</span>
+              </span>
+              <span class="opt-check" aria-hidden="true"></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="frequency" value="biweekly">
+              <span class="opt-body">
+                <span class="opt-title">每两周一包</span>
+                <span class="opt-desc">每月 2 包 · ¥68 / 月</span>
+              </span>
+              <span class="opt-check" aria-hidden="true"></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend class="step-title"><span class="step-n">3</span>寄送地址</legend>
+          <p class="step-hint">只用来寄豆子，不发短信。</p>
+          <div class="fields">
+            <label class="field" for="addr-name">
+              <span class="field-head"><span>收件人</span><span class="req">必填</span></span>
+              <input id="addr-name" name="recipient" type="text" autocomplete="name" placeholder="怎么称呼" aria-required="true" data-label="收件人">
+            </label>
+            <label class="field" for="addr-phone">
+              <span class="field-head"><span>手机号</span><span class="req">必填</span></span>
+              <input id="addr-phone" name="phone" type="tel" autocomplete="tel" placeholder="11 位手机号" aria-required="true" data-label="手机号">
+            </label>
+            <label class="field" for="addr-detail">
+              <span class="field-head"><span>详细地址</span><span class="req">必填</span></span>
+              <textarea id="addr-detail" name="address" rows="2" autocomplete="street-address" placeholder="街道、门牌号、单元楼层" aria-required="true" data-label="详细地址"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="summary">
+          <div class="sum-row">
+            <span class="sum-label">每月合计</span>
+            <strong class="sum-amount" id="total">¥118</strong>
+          </div>
+          <p class="sum-meta" id="sum-meta">每周一包 · 每月 4 包 · 运费已含</p>
+          <button class="cta" id="cta" type="submit">开始订阅 · 每月 ¥118</button>
+          <p class="sum-fine">随时可停；第一次扣款前改主意，也不用打招呼。</p>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>山雀烘焙 · 杭州拱墅区</span>
+    <span>客服 <a href="mailto:hi@shanque.coffee">hi@shanque.coffee</a> · 工作日 10:00–18:00 回信</span>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var PLANS = {
+      weekly: { price: 118, meta: '每周一包 · 每月 4 包 · 运费已含' },
+      biweekly: { price: 68, meta: '每两周一包 · 每月 2 包 · 运费已含' }
+    };
+    var form = document.getElementById('subscribe-form');
+    var total = document.getElementById('total');
+    var meta = document.getElementById('sum-meta');
+    var cta = document.getElementById('cta');
+    var msg = document.getElementById('form-msg');
+
+    function plan() {
+      return PLANS[document.querySelector('input[name="frequency"]:checked').value];
+    }
+
+    function sync() {
+      var p = plan();
+      total.textContent = '¥' + p.price;
+      meta.textContent = p.meta;
+      cta.textContent = '开始订阅 · 每月 ¥' + p.price;
+    }
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll('input[name="frequency"]'),
+      function (input) { input.addEventListener('change', sync); }
+    );
+    sync();
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var fields = ['recipient', 'phone', 'address'].map(function (name) {
+        return form.elements.namedItem(name);
+      });
+
+      fields.forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      msg.textContent = '';
+
+      var missing = fields.filter(function (el) { return !el.value.trim(); });
+      if (missing.length) {
+        missing.forEach(function (el) { el.setAttribute('aria-invalid', 'true'); });
+        msg.textContent = '还差：' + missing.map(function (el) {
+          return el.getAttribute('data-label');
+        }).join('、') + '。填完就能下单。';
+        missing[0].focus();
+        return;
+      }
+
+      var p = plan();
+      msg.textContent = '收到。接下来确认地址和付款方式：' + p.meta.split(' · ')[0] + '，每月 ¥' + p.price + '。';
+    });
+  })();
+</script>
+</body>
+</html>

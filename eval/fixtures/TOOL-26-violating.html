@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>测试里等固定时长</title></head>
+<body>
+<script>
+async function openDialog(page) {
+  await page.getByRole('button', { name: '打开' }).click();
+  await page.waitForTimeout(1000);
+  await page.getByRole('dialog').waitFor();
+}
+</script>
+</body>
+</html>

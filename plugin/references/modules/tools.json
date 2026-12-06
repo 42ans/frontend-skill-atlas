@@ -1,0 +1,42 @@
+{
+  "id": "tools",
+  "title": "工具与框架",
+  "status": "thin",
+  "skill": "tooling",
+  "domains": [
+    "tools"
+  ],
+  "routing": [
+    "react",
+    "next",
+    "vue",
+    "nuxt",
+    "svelte",
+    "vite",
+    "webpack",
+    "tailwind",
+    "样式方案",
+    "构建",
+    "测试",
+    "vitest",
+    "playwright",
+    "axe",
+    "无障碍测试",
+    "lighthouse",
+    "性能预算",
+    "pnpm",
+    "npm",
+    "workspace",
+    "monorepo",
+    "catalog",
+    "eslint",
+    "lint",
+    "flat config",
+    "tsconfig",
+    "别名",
+    "CI",
+    "工具链"
+  ],
+  "summary": "具体框架、库与工具链的惯例。每条必须带 framework@version 与快照日期。",
+  "order": 11
+}

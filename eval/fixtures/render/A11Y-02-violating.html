@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>首页</title>
+<style>body{font:16px/1.6 system-ui}.carousel{height:80px;overflow:hidden}</style>
+</head><body>
+<div class="carousel"><p id="s">第一张：新品上市</p></div>
+<script>
+const slides=['第一张：新品上市','第二张：限时优惠','第三张：门店活动'];
+let i=0;
+setInterval(()=>{i=(i+1)%slides.length;document.getElementById('s').textContent=slides[i];},500);
+</script>
+</body></html>

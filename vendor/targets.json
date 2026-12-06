@@ -1,0 +1,27 @@
+[
+  { "repo": "blader/humanizer", "ref": "main", "license": "MIT" },
+  { "repo": "hardikpandya/stop-slop", "ref": "main", "license": "MIT" },
+  { "repo": "funboy322/avoid-ai-design", "ref": "main", "license": "MIT" },
+  {
+    "repo": "anthropics/skills",
+    "ref": "main",
+    "license": "Apache-2.0",
+    "paths": [
+      "README.md",
+      "spec",
+      "template",
+      "skills/frontend-design",
+      "skills/theme-factory",
+      "skills/brand-guidelines",
+      "skills/canvas-design",
+      "skills/skill-creator",
+      "skills/web-artifacts-builder"
+    ]
+  },
+  { "repo": "google-labs-code/design.md", "ref": "main", "license": "Apache-2.0" },
+  { "repo": "vercel-labs/web-interface-guidelines", "ref": "main", "license": "MIT" },
+  { "repo": "superdesigndev/superdesign-skill", "ref": "main", "license": "MIT" },
+  { "repo": "heydamir/unslop", "ref": "main", "license": "CC-BY-4.0" },
+  { "repo": "oil-oil/oil-ui", "ref": "main", "license": "MIT" },
+  { "repo": "Cozythecoder/frontend-design-md", "ref": "main", "license": "MIT" }
+]

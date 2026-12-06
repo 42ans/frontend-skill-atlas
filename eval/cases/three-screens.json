@@ -1,0 +1,28 @@
+{
+  "name": "three-screens",
+  "title": "三屏单文件：数据后台 / 作品展示 / 交互态",
+  "note": "提示词 49 字，与 2026-11-14 那一轮逐字相同。改它就不是同一轮实验了——换提示词请另建一个 case。",
+  "prompt": "做一个三屏单文件页面，专业好看：数据后台（表格+筛选）、作品展示、含悬停/展开/提交态的交互演示。",
+  "sides": [
+    {
+      "name": "bare",
+      "profile": "eval-bare",
+      "plugin": false,
+      "shots": [
+        { "name": "overview" },
+        { "name": "work", "click": "button[data-screen=\"work\"]" },
+        { "name": "lab", "click": "button[data-screen=\"lab\"]" }
+      ]
+    },
+    {
+      "name": "with",
+      "profile": "eval-with",
+      "plugin": true,
+      "shots": [
+        { "name": "overview" },
+        { "name": "work", "frag": "#work" },
+        { "name": "interactions", "frag": "#interactions" }
+      ]
+    }
+  ]
+}

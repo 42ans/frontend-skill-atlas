@@ -1,0 +1,317 @@
+{
+  "about-face-4": {
+    "title": "About Face 4",
+    "tier": "book",
+    "scope": "交互设计、人物模型与目标"
+  },
+  "accessibility-for-everyone": {
+    "title": "Accessibility for Everyone",
+    "tier": "book",
+    "scope": "无障碍的概念与实践"
+  },
+  "animation-at-work": {
+    "title": "Animation at Work",
+    "tier": "book",
+    "scope": "网页动效的行为与判据（实践层）"
+  },
+  "apple-hig": {
+    "title": "Apple HIG",
+    "tier": "guideline",
+    "scope": "Apple 各平台的界面规范"
+  },
+  "atomic-design": {
+    "title": "Atomic Design",
+    "tier": "book",
+    "scope": "组件库与设计系统治理"
+  },
+  "axe-core-docs": {
+    "title": "axe-core 官方文档",
+    "tier": "guideline",
+    "scope": "规则清单、run 结果对象与选项语义"
+  },
+  "axe-playwright-docs": {
+    "title": "@axe-core/playwright 包文档",
+    "tier": "guideline",
+    "scope": "Playwright 集成包的 AxeBuilder 链式 API"
+  },
+  "better-data-visualizations": {
+    "title": "Better Data Visualizations",
+    "tier": "book",
+    "scope": "图表选型的决策路径"
+  },
+  "clreq": {
+    "title": "clreq（中文排版需求）",
+    "tier": "standard",
+    "scope": "中文排版需求（行内/行间）"
+  },
+  "content-design": {
+    "title": "Content Design",
+    "tier": "book",
+    "scope": "内容结构与信息组织"
+  },
+  "conversational-design": {
+    "title": "Conversational Design",
+    "tier": "book",
+    "scope": "对话式界面的语气"
+  },
+  "design-systems": {
+    "title": "Design Systems",
+    "tier": "book",
+    "scope": "设计系统的模式语言与治理"
+  },
+  "designing-interface-animation": {
+    "title": "Designing Interface Animation",
+    "tier": "book",
+    "scope": "动效原则、时长与缓动"
+  },
+  "designing-interfaces": {
+    "title": "Designing Interfaces",
+    "tier": "book",
+    "scope": "界面模式总集（跨域）"
+  },
+  "designing-social-interfaces": {
+    "title": "Designing Social Interfaces",
+    "tier": "book",
+    "scope": "社群、身份与社交交互"
+  },
+  "designing-with-the-mind-in-mind": {
+    "title": "Designing with the Mind in Mind",
+    "tier": "book",
+    "scope": "认知机制与界面准则的由来"
+  },
+  "eslint-docs": {
+    "title": "ESLint 9 官方文档",
+    "tier": "guideline",
+    "scope": "flat config 的配置文件形状、全局/非全局 ignores 与迁移"
+  },
+  "fanyi-nai-dadao": {
+    "title": "翻译乃大道",
+    "tier": "book",
+    "scope": "中文文风与翻译腔"
+  },
+  "fluent2": {
+    "title": "Fluent 2",
+    "tier": "guideline",
+    "scope": "Fluent 2 的组件与令牌"
+  },
+  "form-design-patterns": {
+    "title": "Form Design Patterns",
+    "tier": "book",
+    "scope": "表单与流程模式（含无障碍）"
+  },
+  "gb-t-15834-2011": {
+    "title": "GB/T 15834—2011 标点符号用法",
+    "tier": "standard",
+    "scope": "中文标点符号的用法与误用"
+  },
+  "gds-style-guide": {
+    "title": "GOV.UK style guide",
+    "tier": "guideline",
+    "scope": "英文体例与用词"
+  },
+  "gds-vale-styles": {
+    "title": "gds-vale-styles",
+    "tier": "wheel",
+    "scope": "英文写作的机器可判规则"
+  },
+  "govuk-design-system": {
+    "title": "GOV.UK Design System",
+    "tier": "guideline",
+    "scope": "政府服务的组件与模式"
+  },
+  "humanizer": {
+    "title": "humanizer",
+    "tier": "wheel",
+    "scope": "去 AI 味（英文词句）"
+  },
+  "image-optimization": {
+    "title": "Image Optimization",
+    "tier": "book",
+    "scope": "图片格式、压缩与加载策略"
+  },
+  "inclusive-design-patterns": {
+    "title": "Inclusive Design Patterns",
+    "tier": "book",
+    "scope": "无障碍组件模式"
+  },
+  "information-architecture": {
+    "title": "Information Architecture",
+    "tier": "book",
+    "scope": "组织、标签、导航与检索"
+  },
+  "lighthouse-ci-docs": {
+    "title": "Lighthouse CI 官方文档",
+    "tier": "guideline",
+    "scope": "lighthouserc 的 collect/assert/upload 与断言档位"
+  },
+  "material3": {
+    "title": "Material 3",
+    "tier": "guideline",
+    "scope": "Material 3 的组件与令牌"
+  },
+  "maturing-design-systems": {
+    "title": "Maturing Design Systems",
+    "tier": "book",
+    "scope": "设计系统的成熟度与采用"
+  },
+  "next-js-docs": {
+    "title": "Next.js 15 官方文档",
+    "tier": "guideline",
+    "scope": "App Router：Server/Client Components、环境变量、图片"
+  },
+  "on-web-typography": {
+    "title": "On Web Typography",
+    "tier": "book",
+    "scope": "字体选择与网页排版"
+  },
+  "playwright-docs": {
+    "title": "Playwright 官方文档",
+    "tier": "guideline",
+    "scope": "脚手架、webServer、web-first 断言、定位器与 trace"
+  },
+  "pnpm-docs": {
+    "title": "pnpm 10 官方文档",
+    "tier": "guideline",
+    "scope": "依赖声明与 -D、dlx、frozen-lockfile、严格 node_modules"
+  },
+  "react-19-docs": {
+    "title": "React 19 官方文档",
+    "tier": "guideline",
+    "scope": "React 19 的应用入口、已移除 API 与升级要点"
+  },
+  "refactoring-ui": {
+    "title": "Refactoring UI",
+    "tier": "book",
+    "scope": "视觉工艺与层级（排版/颜色/间距/纵深）"
+  },
+  "responsive-web-design": {
+    "title": "Responsive Web Design",
+    "tier": "book",
+    "scope": "流式布局、弹性网格与断点"
+  },
+  "stop-slop": {
+    "title": "stop-slop",
+    "tier": "wheel",
+    "scope": "去 AI 味（清单式）"
+  },
+  "storytelling-with-data": {
+    "title": "Storytelling with Data",
+    "tier": "book",
+    "scope": "图表选型与数据叙事"
+  },
+  "strategic-writing-for-ux": {
+    "title": "Strategic Writing for UX",
+    "tier": "book",
+    "scope": "界面文案的目标与度量"
+  },
+  "tailwind-docs": {
+    "title": "Tailwind CSS v4 官方文档",
+    "tier": "guideline",
+    "scope": "v3→v4 的写法变更（CSS 入口、CSS-first 配置、Vite 接入、浏览器基线）"
+  },
+  "the-elements-of-typographic-style": {
+    "title": "The Elements of Typographic Style",
+    "tier": "book",
+    "scope": "拉丁排版的度量与细节"
+  },
+  "the-icon-handbook": {
+    "title": "The Icon Handbook",
+    "tier": "book",
+    "scope": "图标设计与用法"
+  },
+  "the-illusion-of-life": {
+    "title": "The Illusion of Life",
+    "tier": "book",
+    "scope": "动画十二原则的原理锚"
+  },
+  "the-visual-display-of-quantitative-information": {
+    "title": "The Visual Display of Quantitative Information",
+    "tier": "book",
+    "scope": "数据图形的墨量与图形完整性"
+  },
+  "touch-design-for-mobile-interfaces": {
+    "title": "Touch Design for Mobile Interfaces",
+    "tier": "book",
+    "scope": "触摸目标、拇指区与移动界面"
+  },
+  "typescript-docs": {
+    "title": "TypeScript 5 官方文档（tsconfig 参考）",
+    "tier": "guideline",
+    "scope": "moduleResolution / paths / baseUrl / verbatimModuleSyntax 的语义"
+  },
+  "tushu-bianji-jiaodui-shouce": {
+    "title": "图书编辑校对实用手册",
+    "tier": "book",
+    "scope": "校对条款：语病与标点"
+  },
+  "unslop": {
+    "title": "unslop",
+    "tier": "wheel",
+    "scope": "去 AI 味（改写示范）"
+  },
+  "uswds": {
+    "title": "USWDS",
+    "tier": "guideline",
+    "scope": "美国政府设计系统"
+  },
+  "vite-docs": {
+    "title": "Vite 7 官方文档",
+    "tier": "guideline",
+    "scope": "脚手架、index.html 入口、静态资源与 base、环境变量、构建目标"
+  },
+  "vitest-docs": {
+    "title": "Vitest 3 官方文档",
+    "tier": "guideline",
+    "scope": "安装、测试文件命名、DOM 环境、覆盖率与 CI 运行"
+  },
+  "vue-3-docs": {
+    "title": "Vue 3 官方文档",
+    "tier": "guideline",
+    "scope": "脚手架、应用入口与 script setup"
+  },
+  "wai-aria-apg": {
+    "title": "WAI-ARIA APG",
+    "tier": "guideline",
+    "scope": "ARIA 模式与键盘交互"
+  },
+  "wcag": {
+    "title": "WCAG 2.2",
+    "tier": "guideline",
+    "scope": "无障碍成功标准（条款级）"
+  },
+  "web-form-design": {
+    "title": "Web Form Design",
+    "tier": "book",
+    "scope": "表单填写行为与结构"
+  },
+  "web-interface-guidelines": {
+    "title": "Web Interface Guidelines",
+    "tier": "wheel",
+    "scope": "界面细节检查清单"
+  },
+  "wenan-de-jiben-xiuyang": {
+    "title": "文案的基本修养",
+    "tier": "book",
+    "scope": "广告文案的基本功与中文语感"
+  },
+  "wenxin": {
+    "title": "文心",
+    "tier": "book",
+    "scope": "中文读写的基本修养"
+  },
+  "writing-is-designing": {
+    "title": "Writing Is Designing",
+    "tier": "book",
+    "scope": "文字即设计（协作与流程）"
+  },
+  "yaowen-jiaozi-2012": {
+    "title": "咬文嚼字 2012",
+    "tier": "book",
+    "scope": "中文错例辨析"
+  },
+  "yufa-xiuci-jianghua": {
+    "title": "语法修辞讲话",
+    "tier": "book",
+    "scope": "中文语法与修辞的病例"
+  }
+}

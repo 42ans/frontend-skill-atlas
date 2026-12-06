@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>等条件而不是等时间</title></head>
+<body>
+<script>
+async function openDialog(page) {
+  await page.getByRole('button', { name: '打开' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+}
+</script>
+</body>
+</html>

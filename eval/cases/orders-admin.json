@@ -1,0 +1,26 @@
+{
+  "name": "orders-admin",
+  "title": "订单后台：一句提示词 + 一份数据",
+  "note": "提示词只有一句「用这份数据做一个能用的订单管理页面」，其余全是数据本身：没有风格、组件、布局、交互的任何说明。测的是——没有提示词工程可用时，库自己能不能把该做的做到。跑一次，别复跑。",
+  "prompt": "用这份数据做一个能用的订单管理页面。\n\n```json\n{\n  \"shop\": \"青禾家居\",\n  \"orders\": [\n    {\"id\":\"SO-241101\",\"customer\":\"陈默\",\"channel\":\"小程序\",\"amount\":1288.00,\"status\":\"待发货\",\"paidAt\":\"2026-11-01 09:12\",\"items\":3},\n    {\"id\":\"SO-241102\",\"customer\":\"林蔚\",\"channel\":\"天猫\",\"amount\":459.00,\"status\":\"已发货\",\"paidAt\":\"2026-11-01 10:03\",\"items\":1},\n    {\"id\":\"SO-241103\",\"customer\":\"周颐\",\"channel\":\"抖音小店\",\"amount\":299.00,\"status\":\"已完成\",\"paidAt\":\"2026-11-01 11:47\",\"items\":2},\n    {\"id\":\"SO-241104\",\"customer\":\"赵怀民\",\"channel\":\"小程序\",\"amount\":2150.00,\"status\":\"待付款\",\"paidAt\":\"2026-11-01 13:20\",\"items\":5},\n    {\"id\":\"SO-241105\",\"customer\":\"许知微\",\"channel\":\"淘宝\",\"amount\":89.00,\"status\":\"已退款\",\"paidAt\":\"2026-11-02 08:31\",\"items\":1},\n    {\"id\":\"SO-241106\",\"customer\":\"黄澜\",\"channel\":\"天猫\",\"amount\":698.00,\"status\":\"待发货\",\"paidAt\":\"2026-11-02 09:55\",\"items\":2},\n    {\"id\":\"SO-241107\",\"customer\":\"邵一鸣\",\"channel\":\"抖音小店\",\"amount\":1760.00,\"status\":\"已完成\",\"paidAt\":\"2026-11-02 14:08\",\"items\":4},\n    {\"id\":\"SO-241108\",\"customer\":\"阮思远\",\"channel\":\"小程序\",\"amount\":320.00,\"status\":\"已发货\",\"paidAt\":\"2026-11-03 10:26\",\"items\":1},\n    {\"id\":\"SO-241109\",\"customer\":\"毛宇\",\"channel\":\"淘宝\",\"amount\":99.00,\"status\":\"已完成\",\"paidAt\":\"2026-11-03 16:40\",\"items\":1},\n    {\"id\":\"SO-241110\",\"customer\":\"韩雪\",\"channel\":\"天猫\",\"amount\":2450.00,\"status\":\"待发货\",\"paidAt\":\"2026-11-04 09:05\",\"items\":6},\n    {\"id\":\"SO-241111\",\"customer\":\"秦朗\",\"channel\":\"小程序\",\"amount\":540.00,\"status\":\"待付款\",\"paidAt\":\"2026-11-04 11:12\",\"items\":2},\n    {\"id\":\"SO-241112\",\"customer\":\"傅青\",\"channel\":\"抖音小店\",\"amount\":128.00,\"status\":\"已取消\",\"paidAt\":\"2026-11-04 15:33\",\"items\":1}\n  ],\n  \"daily\": [\n    {\"date\":\"2026-11-01\",\"revenue\":18420,\"orders\":31},\n    {\"date\":\"2026-11-02\",\"revenue\":21150,\"orders\":38},\n    {\"date\":\"2026-11-03\",\"revenue\":16980,\"orders\":26},\n    {\"date\":\"2026-11-04\",\"revenue\":24310,\"orders\":44},\n    {\"date\":\"2026-11-05\",\"revenue\":19870,\"orders\":33},\n    {\"date\":\"2026-11-06\",\"revenue\":28760,\"orders\":51},\n    {\"date\":\"2026-11-07\",\"revenue\":31240,\"orders\":57}\n  ]\n}\n```",
+  "sides": [
+    {
+      "name": "bare",
+      "profile": "eval-bare",
+      "plugin": false,
+      "shots": [
+        { "name": "overview" },
+        { "name": "row-action", "click": "tbody tr:first-child button" }
+      ]
+    },
+    {
+      "name": "with",
+      "profile": "eval-with",
+      "plugin": true,
+      "shots": [
+        { "name": "overview" },
+        { "name": "row-action", "click": "tbody tr:first-child button" }
+      ]
+    }
+  ]
+}

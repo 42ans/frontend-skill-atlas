@@ -1,0 +1,155 @@
+# NOTICE — 出处、引文与第三方素材
+
+本文件是 [`LICENSE.md`](LICENSE.md) 的附件，说明四件事：**引文不属于本库的许可范围**、**每条知识来自哪份作品**、**第三方项目被用到了什么程度**、**品牌标识归谁**。
+
+## 1. 引文豁免（先读这条）
+
+每条原子的《证据与边界》里都有一句逐字引文，用来证明断言没有超出原文。
+
+- 这些引文的**著作权属于原作者与出版方**，本库只在**引用与评论**的目的下使用；
+- 本库**不对引文本身授予** CC-BY-SA-4.0 或任何其他许可；
+- CC-BY-SA-4.0 覆盖的是断言、理由、体征、修复、正反例的**原创表述**，以及**选材与编排**；
+- 转载本库时，引文部分请自行评估原作者的权利，并把本文件一起带走。
+
+页码是本库使用的那一版（见下表「版本」列）。版本不同的同一本书，页码可能对不上。
+
+## 2. 书籍（`source_tier: book`）
+
+| ref | 作品 | 作者 | 版本 | 出版方 |
+| --- | --- | --- | --- | --- |
+| `refactoring-ui` | Refactoring UI | Adam Wathan & Steve Schoger | 2018 | 版权页未标注（官方站点 refactoringui.com） |
+| `about-face-4` | About Face: The Essentials of Interaction Design | Alan Cooper, Robert Reimann, David Cronin, Christopher Noessel | 第 4 版（2014） | Wiley |
+| `designing-interfaces` | Designing Interfaces: Patterns for Effective Interaction Design | Jenifer Tidwell | 第 2 版（2010-12，© 2011） | O'Reilly Media |
+| `designing-social-interfaces` | Designing Social Interfaces | Christian Crumlish & Erin Malone | 第 2 版（2015） | O'Reilly Media |
+| `inclusive-design-patterns` | Inclusive Design Patterns | Heydon Pickering | 2016 | Smashing Magazine |
+| `accessibility-for-everyone` | Accessibility for Everyone | Laura Kalbag | 2017 | A Book Apart |
+| `atomic-design` | Atomic Design | Brad Frost | 2016 | 自出版（Brad Frost） |
+| `designing-interface-animation` | Designing Interface Animation: Meaningful Motion for User Experience | Val Head | 2016 | Rosenfeld Media |
+| `on-web-typography` | On Web Typography | Jason Santa Maria | 2014 | A Book Apart |
+| `the-icon-handbook` | The Icon Handbook | Jon Hicks | 2011 | Five Simple Steps |
+| `storytelling-with-data` | Storytelling with Data: A Data Visualization Guide for Business Professionals | Cole Nussbaumer Knaflic | 2015 | Wiley |
+| `content-design` | Content Design | Sarah Richards | 2017 | Content Design London |
+| `conversational-design` | Conversational Design | Erika Hall | 2018 | A Book Apart |
+| `strategic-writing-for-ux` | Strategic Writing for UX | Torrey Podmajersky | 2019 | O'Reilly Media |
+| `writing-is-designing` | Writing Is Designing: Words and the User Experience | Michael J. Metts & Andy Welfle | 2020（© 2019） | Rosenfeld Media |
+
+### 2a. 2026-11-26 新入库的十四本
+
+九本由**用户提供**（来历无法核实，见下），五本从 **Smashing Magazine 官网免费下载**。全部不进版本库、不进任何发布物。
+
+| ref | 作品 | 作者 | 版本 | 出版方 |
+| --- | --- | --- | --- | --- |
+| `designing-with-the-mind-in-mind` | Designing with the Mind in Mind | Jeff Johnson | **第 2 版（2013-12，据文件 `dc:date`）** | Elsevier / Morgan Kaufmann |
+| `the-illusion-of-life` | The Illusion of Life: Disney Animation | Frank Thomas & Ollie Johnston | 1981（Disney 版 1995） | Disney Editions（本副本为 Internet Archive 扫描） |
+| `the-elements-of-typographic-style` | The Elements of Typographic Style | Robert Bringhurst | **第 3 版**（文件元数据标 `v3.0`；年份待核） | Hartley & Marks（本副本为扫描 + OCR） |
+| `information-architecture` | Information Architecture: For the Web and Beyond | Louis Rosenfeld, Peter Morville, Jorge Arango | 第 4 版（2015） | O'Reilly Media |
+| `web-form-design` | Web Form Design: Filling in the Blanks | Luke Wroblewski | 2008 | Rosenfeld Media |
+| `the-visual-display-of-quantitative-information` | The Visual Display of Quantitative Information | Edward R. Tufte | 第 2 版（2001） | Graphics Press |
+| `responsive-web-design` | Responsive Web Design | Ethan Marcotte | **第 1 版（2011，据文件元数据；版次待核）** | A Book Apart |
+| `animation-at-work` | Animation at Work | Rachel Nabors | 2017 | A Book Apart |
+| `better-data-visualizations` | Better Data Visualizations: A Guide for Scholars, Researchers, and Wonks | Jonathan Schwabish | 2021 | Columbia University Press |
+| `design-systems` | Design Systems | Alla Kholmatova | 2017 | Smashing Magazine |
+| `form-design-patterns` | Form Design Patterns | Adam Silver | 2018 | Smashing Magazine |
+| `touch-design-for-mobile-interfaces` | Touch Design for Mobile Interfaces | Steven Hoober | 2022（据文件元数据） | Smashing Magazine |
+| `image-optimization` | Image Optimization | Addy Osmani | 2021 | Smashing Magazine |
+| `maturing-design-systems` | Maturing Design Systems | Ben Callahan | 2026（据文件元数据） | Smashing Magazine |
+
+**两处必须知道的副本质量问题**：
+
+- `the-elements-of-typographic-style` 与 `the-illusion-of-life` 的文本层是 **OCR 产物**，
+  不是排版文字。本库对它们只做检索索引，引文一律回页面图目验，与中文那三本扫描件同一套规矩。
+- `web-form-design` 这份 PDF **每页页脚带第三方下载站水印**（`Download at Boykma.Com`），
+  来历存疑；本库只用它核对引文，不据此主张任何版本权威性。
+- `the-visual-display-of-quantitative-information` **没有文字层**（纯图像），本轮只登记不抽取。
+
+### 2b. 中文书籍
+
+这六本来自用户提供的电子书，**来源无法核实**（维护者本地的 `sources/books/*/INFO.md`「许可」行，不随包分发）。它们只在引用与评论的范围内被使用：不进版本库、不进 `vendor/`、不复用原文全文，也不随插件分发。三本是扫描件，引文经页面图目验后逐字抄入。
+
+| ref | 作品 | 作者 / 编者 | 版本 | 出版方 |
+| --- | --- | --- | --- | --- |
+| `fanyi-nai-dadao` | 翻译乃大道 | 余光中 | 2014-11 | 外语教学与研究出版社「译家之言」 |
+| `wenxin` | 文心 | 夏丏尊、叶圣陶 | 电子书底本 2008-11；在售印次 ISBN 978-7-108-03042-9 | 生活·读书·新知三联书店 |
+| `wenan-de-jiben-xiuyang` | 文案的基本修养 | 东东枪 | 电子书文件内未注明出版年份 | —（文件未注明） |
+| `yufa-xiuci-jianghua` | 语法修辞讲话 | 吕叔湘、朱德熙 | 2013-06 第 1 版，ISBN 978-7-100-09238-8 | 商务印书馆 |
+| `tushu-bianji-jiaodui-shouce` | 图书编辑校对实用手册 | 黎洪波、利来友 主编 | 第五版（电子书文件内未注明出版年份） | —（文件未注明） |
+| `yaowen-jiaozi-2012` | 咬文嚼字 2012 年合订本 | 郝铭鉴 主编 | 2012 年合订本（12 期） | 《咬文嚼字》编辑部 / 上海咬文嚼字文化传播有限公司 |
+
+> 这六本的中文引文比英文那批更依赖人工：扫描件的文本层是 OCR 产物，只当索引，引文一律以页面图为准（维护者文档里的「扫描件怎么引用」一节，不随包分发）。
+
+## 3. 官方规范与指南（`source_tier: guideline | standard`）
+
+这些来源没有「页码」，定位用条款名或章节；引用文字来自官方公开版本。
+
+| ref | 名称 | 发布方 | 版本 | 官方地址 |
+| --- | --- | --- | --- | --- |
+| `wcag` | Web Content Accessibility Guidelines (WCAG) 2.2 | W3C / WAI | 2.2 | https://www.w3.org/TR/WCAG22/ |
+| `wai-aria-apg` | WAI-ARIA Authoring Practices Guide | W3C / WAI | ARIA APG 1.2（Editor's Draft，持续更新） | https://www.w3.org/WAI/ARIA/apg/ |
+| `clreq` | Requirements for Chinese Text Layout（中文排版需求） | W3C i18n WG / Chinese Layout Task Force | Editor's Draft（本地快照） | https://www.w3.org/TR/clreq/ |
+| `apple-hig` | Human Interface Guidelines | Apple | 持续更新（本地快照 2026-11-12） | https://developer.apple.com/design/human-interface-guidelines/ |
+| `material3` | Material Design 3 | Google | 3 | https://m3.material.io/ |
+| `fluent2` | Fluent 2 Design System | Microsoft | 2 | https://fluent2.microsoft.design/ |
+| `govuk-design-system` | GOV.UK Design System | UK Government Digital Service | 持续更新 | https://design-system.service.gov.uk/ |
+| `gds-style-guide` | A to Z of GOV.UK style（GOV.UK style guide） | UK Government Digital Service | 2019-10-03 快照 | https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style |
+| `uswds` | U.S. Web Design System（USWDS） | U.S. GSA / Technology Transformation Services | 3.x | https://designsystem.digital.gov/ |
+| `react-19-docs` | React 19 官方文档 | Meta | 19 | https://react.dev/ |
+| `next-js-docs` | Next.js 15 官方文档 | Vercel | 15 | https://nextjs.org/docs |
+| `vite-docs` | Vite 7 官方文档 | Vite 团队 | 7 | https://vite.dev/ |
+| `vue-3-docs` | Vue 3 官方文档 | Vue.js 团队 | 3 | https://vuejs.org/ |
+| `tailwind-docs` | Tailwind CSS v4 官方文档 | Tailwind Labs | 4 | https://tailwindcss.com/docs |
+| `vitest-docs` | Vitest 3 官方文档 | Vitest 团队 | 3 | https://vitest.dev/ |
+| `playwright-docs` | Playwright 官方文档 | Microsoft | 持续更新 | https://playwright.dev/docs |
+| `lighthouse-ci-docs` | Lighthouse CI 官方文档 | Google | 持续更新 | https://github.com/GoogleChrome/lighthouse-ci |
+| `eslint-docs` | ESLint 9 官方文档 | OpenJS Foundation | 9 | https://eslint.org/docs/latest/ |
+| `typescript-docs` | TypeScript 5 官方文档（tsconfig 参考） | Microsoft | 5 | https://www.typescriptlang.org/tsconfig/ |
+| `pnpm-docs` | pnpm 10 官方文档 | pnpm 团队 | 10 | https://pnpm.io/ |
+| `axe-core-docs` | axe-core 官方文档 | Deque Systems | 持续更新 | https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md |
+| `axe-playwright-docs` | @axe-core/playwright 包文档 | Deque Systems | 持续更新 | https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright |
+| `gb-t-15834-2011` | GB/T 15834—2011 标点符号用法 | 国家质量监督检验检疫总局、国家标准化管理委员会 | 2011 | https://openstd.samr.gov.cn/ |
+
+`clreq` 与 `wai-aria-apg` 引的是 Editor's Draft：这类文本会随工作组修订而变，页码/条款可能漂移，核对时以引文文字为准。
+
+工具链的官方文档（React / Next / Vite / Vue / Tailwind / Vitest / Playwright / Lighthouse CI / ESLint / TypeScript / pnpm / axe）按各自站点条款引用：本库只引用支撑断言的那一句，不整页复制。`gb-t-15834-2011` 是标准全文，引文与条款号以标准正文为准。
+
+## 4. 从业者项目（`source_tier: wheel`）
+
+这几个项目是**实践经验的集合**，不是出版物。在本库中它们**只能支撑约束（不许出错）**，不支撑「设计建议」（建议必须有书或规范背书）。用到的方式是：读它的规则清单，再用书籍/规范复核后改写成本库条目，不整段搬运。
+
+| ref | 项目 | 许可 | 地址 |
+| --- | --- | --- | --- |
+| `humanizer` | blader/humanizer | MIT | https://github.com/blader/humanizer |
+| `stop-slop` | hardikpandya/stop-slop | MIT | https://github.com/hardikpandya/stop-slop |
+| `unslop` | heydamir/unslop | CC-BY-4.0 | https://github.com/heydamir/unslop |
+| `web-interface-guidelines` | vercel-labs/web-interface-guidelines | MIT | https://github.com/vercel-labs/web-interface-guidelines |
+| `gds-vale-styles` | alphagov/gds-vale-styles | MIT | https://github.com/alphagov/gds-vale-styles |
+
+`gds-vale-styles` 是 GDS 风格指南的 **vale 规则实现**（`gds-style-guide` 的规则化副本）。它在本库里按**轮子档**使用：
+引文从它的规则文本取（如 `gds-style-guide-technical.md`），只支撑约束，不支撑「设计建议」。
+它同时出现在维护者的许可判定表里（`tools/vendor-licenses.mjs`，不随包分发；那是**许可判定**的登记，与内容分档是两件事）。
+
+对 MIT 项目：保留其版权与许可声明；对 CC-BY-4.0 项目：署名并注明改编。各项目的许可证文本以各自仓库为准。
+
+## 5. 生成物
+
+`dist/` 与发布包 `references/` 下的文件是从 `atlas/` 编译出来的**改编版**，按 CC-BY-SA-4.0 发布，每个 md 文件头带 SPDX 行。`dist/atoms.json` 与 `plugin/references/atoms.json` 是同一批条目的机器可读子集，字段不同（后者为运行扫描器做了裁剪），条目内容一致。
+
+## 6. 不随发布分发的内容
+
+以下目录是**本地研究材料**，既不进版本库，也不进任何发布物（由维护者的 `tools/license-check.mjs` 检查，不随包分发）：
+
+- `sources/` —— 已购电子书与官方文档快照；
+- `extracts/` —— 为核对引文而抽取的文本与分页；
+- `vendor/` —— 第三方仓库的整份副本；
+- `research/` —— 上游项目的原文摘录与笔记。
+
+它们的版权属于各自的权利人，本库只在本机做研究使用。
+
+## 7. 品牌标识
+
+`assets/brand/` 下的几个 SVG（含 README 用的透明底横版 `logo-horizontal-banner.svg`）、插件设置页顶部的横版标识、两份 README 里出现的同一份图形，都是 **42ANS WORKSHOP** 的名称与标识。
+
+- 它们是**品牌资产**：既不在 GPL-3.0-or-later 里，也不在 CC-BY-SA-4.0 里（见 `LICENSE.md` §8）；
+- 出现在包与文档里是**署名**，不是品牌授权。转载带标识的副本可以；把标识用在自己的产品/站点/派生库上、暗示出自 42ANS WORKSHOP 不行；
+- fork 时请换名字与标识。换掉之后代码与内容仍按各自许可走。
+
+这些标识是权利人自己提供的文件，未经第三方转手，因此不涉及署名链——但**再分发时请连本文件一起带走**，它是这条边界的唯一书面依据。

@@ -1,0 +1,11 @@
+{
+  "id": "a11y",
+  "title": "无障碍",
+  "status": "ready",
+  "skill": "accessibility-review",
+  "domains": [
+    "a11y"
+  ],
+  "summary": "语义、键盘可达、焦点、ARIA、替代文本、对比度与缩放。",
+  "order": 3
+}
