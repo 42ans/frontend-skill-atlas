@@ -70,19 +70,25 @@ node tools/vendor-licenses.mjs --check   # 上游许可表与原子一致
 
 干净克隆里 `verify-atoms` 与 `vendor-licenses --check` 会打印「跳过」并以 0 退出（语料不随仓库分发）；维护者本机走的是完整核对。
 
-## 5. `npm publish` 这一步（未执行）
+## 5. `npm publish` 这一步（2026-12-06 已执行）
 
-公开发布是**不可撤回**的动作，所以它没被包含在自动化里。真要发时：
+公开发布是**不可撤回**的动作，所以它没被包含在自动化里。发的时候：
 
 ```powershell
 cd plugin
-npm pack --dry-run           # 先看清单：935 个文件、tarball 1,271 KB（展开 3,594 KB）
-npm publish
+npm pack --dry-run           # 先看清单：934 个文件、tarball 1,292,408 B（展开 3,655,328 B）
+npm publish                  # 用带 Bypass 2FA 的 granular token，--userconfig 指到临时 npmrc
 ```
 
-2026-12-06 实测 `npm pack --dry-run --json`（0.8.0）：**files 935**、**tarball 1,271 KB**、**unpacked 3,594 KB**，顶层只有 14 项（`assets/ lib/ locale/ references/ scripts/ skills/ icon.svg cordis.patch.yml package.json README.md LICENSE* NOTICE`），路径里没有 `sources|extracts|vendor|research|_inbox|eval|tools|docs`。
+2026-12-06 实测 `npm pack --dry-run --json`（0.8.0）：**files 934**、**tarball 1,292,408 B**、**unpacked 3,655,328 B**，顶层只有 14 项（`assets/ lib/ locale/ references/ scripts/ skills/ icon.svg cordis.patch.yml package.json README.md LICENSE* NOTICE`），路径里没有 `sources|extracts|vendor|research|_inbox|eval|tools|docs`。
+
+**发布结果（2026-12-06）**：npm `dsh-skill-frontend-atlas@0.8.0`（`dist-tags.latest = 0.8.0`，934 个文件），GitHub Release `v0.8.0` 的附件与 npm tarball **逐字节相同**（sha256 `6f1c9cfee552a3fcc19cd2d270c2030b39536dae3009a667cee65fb33cd34ac1`），homepage `https://www.42ans.com/fsal`，`repository.directory = plugin`。
+
+**新包名第一次发布会先挂一个 `0.0.0-stage` 占位包**（npm 12 的异步处理后端）：`npm publish` 打印 `+ name@version` 不代表装得上，中间几分钟 registry 的 `latest` 会指向空壳。判断只看产物——`dist-tags.latest` 等于你的版本、`dist.tarball` 能下载、解包后的文件数对得上。这次占位持续约 2 分钟，随后 `0.8.0` 自动挂上；用 `npm dist-tag add` 复核时提示「already set」。
 
 `references/atlas/**` 那 729 个文件是**有意进包**的：它是每条原子连同页码与逐字引文的正文，是这个包「可溯源」的底（见 `LICENSE.md` 的切分表）。早先这里把 `atlas` 也列进禁词，是错的——仓库根的 `atlas/` 不发，包内的 `references/atlas/` 要发。
+
+`tools/render-check.mjs` 需要本机 Chrome，是仓库侧的开发工具，**不进包**（0.8.0 起 `files` 只列 `scripts/scan.mjs`）。
 
 发布前必须绿：§4 全部闸门 + `npm pack --dry-run` 的清单里没有 `extracts|sources|vendor|research|_inbox`。
 
