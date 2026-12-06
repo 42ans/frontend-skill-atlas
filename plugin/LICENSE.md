@@ -16,7 +16,7 @@
 | `atlas/`、`packs/`、`skills/`、`cases/`、`dist/` | 知识条目、手写包、技能与目录表、案例、生成产物 | **CC-BY-SA-4.0** |
 | `plugin/skills/`、`plugin/references/` | 同上，打包后的副本 | **CC-BY-SA-4.0** |
 | `eval/` | 扫描器的正例/反例夹具 | **CC-BY-SA-4.0** |
-| `README.md`、`NOTICE`、`docs/` | 项目文档 | **CC-BY-SA-4.0** |
+| `README.md`、`NOTICE`、`docs/`、`market/` | 项目文档、插件索引与市场图标（图标含 42ANS 标识，按 §8 处理） | **CC-BY-SA-4.0** |
 | `assets/brand/` | 42ANS WORKSHOP 的名称与标识（`logo-*.svg`） | **不在上述两档内**，品牌资产，见 [§8](#8-品牌42ans-workshop) |
 | `sources/`、`extracts/`、`vendor/`、`research/` | 原文、抽取文本、第三方仓的本地副本 | **不授予任何许可**，各自版权人保留 |
 
