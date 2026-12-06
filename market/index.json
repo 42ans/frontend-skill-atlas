@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "title": {
+    "en": "LLM frontend atlas",
+    "zh": "LLM 前端技能图鉴"
+  },
+  "description": {
+    "en": "LLM frontend atlas: 729 sourced frontend design entries as a DeepSeek Harness plugin.",
+    "zh": "LLM 前端技能图鉴：729 条可溯源的前端设计条目，装成 DeepSeek Harness 插件。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-skill-frontend-atlas",
+      "title": {
+        "en": "LLM frontend skill atlas",
+        "zh": "LLM 前端技能图鉴"
+      },
+      "description": {
+        "en": "Frontend design knowledge base: 729 sourced entries, 10 skills, and brief, lookup and check tools.",
+        "zh": "前端设计知识库：729 条可溯源条目、10 个技能，外加 brief、lookup、check 三个工具。"
+      },
+      "icon": "icons/frontend-atlas.svg",
+      "author": "42ANS Workshop",
+      "homepage": "https://www.42ans.com/fsal",
+      "repository": {
+        "url": "https://github.com/42ans/frontend-skill-atlas",
+        "directory": "plugin"
+      },
+      "versions": [
+        {
+          "version": "0.8.0",
+          "publishTimestamp": 1796539176,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}

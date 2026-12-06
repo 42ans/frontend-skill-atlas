@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="LLM 前端技能图鉴">
+  <title>LLM 前端技能图鉴</title>
+  <rect width="180" height="180" rx="40" fill="#f6f5f2"/>
+  <g transform="translate(22 22) scale(0.34)">
+    <path d="M200,60 L299,299 L60,200 L299,101 L200,340 L101,101 L340,200 L101,299 Z" fill="none" stroke="#111111" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  </g>
+</svg>
