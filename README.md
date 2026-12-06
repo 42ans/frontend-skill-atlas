@@ -56,9 +56,11 @@ vendor/      上游仓快照（内部，按各自许可）
 ```bash
 # 从本地克隆装（路径必须写绝对路径：pnpm 只接受 file:/link: 后的绝对路径）
 dsh plugin --profile <profile> add link:/abs/path/to/<本仓库>/plugin
-# 从 npm 装（发布后）
+# 从 npm 装
 dsh plugin --profile <profile> add dsh-skill-frontend-atlas
 ```
+
+也可以在 **插件 → 实验性插件 → 自定义插件索引** 里添加索引源 `https://42ans.github.io/frontend-skill-atlas/market/index.json`，从「发现」页安装；索引与更新方式见 [`docs/distribution/market-index.md`](docs/distribution/market-index.md)。
 
 装完会话里多出 **10 个技能**：入口 `frontend-design`（决定这次装哪个模块）+ 9 个模块导览（`ui-design` / `copywriting` / `accessibility-review` / `ux-design` / `dataviz` / `design-system` / `motion-design` / `perf-security` / `tooling`）。不加载正文时每个技能只占一行；加载后是「模块目录 → 某本书的分区表 → `atlas_lookup` 取原文」三层，不整本读。插件还注册三个工具 `atlas_brief` / `atlas_lookup` / `atlas_check`，并自带 `scripts/scan.mjs`（127 条静态检查）。
 
