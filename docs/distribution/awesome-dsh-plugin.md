@@ -1,9 +1,17 @@
-# 投递 awesome-dsh-plugin（2026-12-07 之后）
+# 投递 awesome-dsh-plugin
 
 上游：[`awesome-dsh-plugin/awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)。
 规则以它的 [`contributing.md`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md) 为准，本文只记**本仓库这一条**的具体参数。
 
-## 为什么现在还不能提
+## 状态：已提交，等合并（2026-12-08）
+
+- PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/21815>（`42ans:add-frontend-skill-atlas` → `main`，只加一个文件）
+- 本地 fork：<https://github.com/42ans/awesome-dsh-plugin>，分支 `add-frontend-skill-atlas`
+- CI：`check` 通过（41m56s），`Submission gate` 通过（`dsh.bundle`、仓库年龄都过）
+- 无维护者评论、无 `held: author` 标签；合并前维护者会按条目里的数字核对源码
+- 合并后两个 README 自动重建，不用再动；若被打回，只改自己那一条再推同一分支
+
+## 历史：为什么最初要等到 2026-12-07
 
 它的 CI 有一道 `MIN_AGE_DAYS = 1`：仓库创建满 1 天才能过。本仓库建于 **2026-12-06 14:35（东八区）**，所以最早 **2026-12-07 14:35 之后** 再提。提前提不会「先排上队」，只会红一天；贡献指南也说没达标就做完再来。
 
@@ -35,7 +43,7 @@ description:
 - [x] `dsh-plugin` topic：仓库 topics 已加 `dsh-plugin`
 - [x] npm 包 `dsh-skill-frontend-atlas@0.8.0` 已发布，`repository` 指回本仓库（`directory: plugin`），收录后会按 registry 自动关联
 - [x] Release `v0.8.0` 附了预构建 tarball（与 npm tarball 逐字节相同）
-- [ ] 仓库创建满 1 天（2026-12-07 14:35 之后）
+- [x] 仓库创建满 1 天（2026-12-07 14:35 之后；2026-12-08 提交时约 2.2 天）
 
 ## 怎么提
 
